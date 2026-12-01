@@ -18,15 +18,14 @@ const REASONS = [
 export default function Contact() {
   return (
     <InfoPage title="Contact" lede="Found a mistake, want a new tool, or have a question? We read every message.">
-      <section>
-        <h2>Email us</h2>
-        {CONTACT_EMAIL ? (
+      {/* Hidden until CONTACT_EMAIL is set (in Vercel), so the page never shows a placeholder. */}
+      {CONTACT_EMAIL && (
+        <section>
+          <h2>Email us</h2>
           <p className="info-email"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-        ) : (
-          <p>Our contact address is being set up. Please check back soon.</p>
-        )}
-        <p>We usually reply within a few working days.</p>
-      </section>
+          <p>We usually reply within a few working days.</p>
+        </section>
+      )}
       <section>
         <h2>What to write about</h2>
         <dl className="info-list">
