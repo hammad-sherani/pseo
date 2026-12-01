@@ -95,9 +95,15 @@ export const unitsEngine: Engine<UnitParams> = {
     const from = getUnit(p.category, p.from);
     const to = getUnit(p.category, p.to);
     if (p.category === "temperature") {
-      if (from.key === "c" && to.key === "f") return "°F = °C × 9/5 + 32";
-      if (from.key === "f" && to.key === "c") return "°C = (°F − 32) × 5/9";
-      return `Convert ${from.name} to Celsius, then Celsius to ${to.name}.`;
+      const TEMPERATURE: Record<string, string> = {
+        "c>f": "°F = °C × 9/5 + 32",
+        "f>c": "°C = (°F − 32) × 5/9",
+        "c>k": "K = °C + 273.15",
+        "k>c": "°C = K − 273.15",
+        "f>k": "K = (°F − 32) × 5/9 + 273.15",
+        "k>f": "°F = (K − 273.15) × 9/5 + 32",
+      };
+      return TEMPERATURE[`${from.key}>${to.key}`] ?? `${to.name} = ${from.name}`;
     }
     return `${to.symbol} = ${from.symbol} × ${fmt(convert(p.category, from.key, to.key, 1))}`;
   },

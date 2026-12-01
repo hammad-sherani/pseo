@@ -52,7 +52,9 @@ function loanContent(spec: PageSpec): Content {
   const now = run({});
   const shorter = p.termOptions.filter((t) => t < p.defaultTermMonths).at(-1) ?? p.termOptions[0];
   const short = run({ term: shorter });
-  const cheaper = run({ rate: Math.max(0, p.defaultRate - 1) });
+  // Rounded so 8.2 − 1 reads 7.2, not 7.199999999999999.
+  const lowerRate = Math.max(0, Math.round((p.defaultRate - 1) * 100) / 100);
+  const cheaper = run({ rate: lowerRate });
   const label = p.loanLabel.toLowerCase();
   return {
     h1: titleCase(spec.keyword),
@@ -66,7 +68,7 @@ function loanContent(spec: PageSpec): Content {
     examples: [
       { title: `${usd(Number(base.amount))} over ${termLabel(p.defaultTermMonths)} at ${p.defaultRate}%`, detail: `Monthly payment ${usd(now.monthlyPayment as number)}, total interest ${usd(now.totalInterest as number)}.` },
       { title: `Same ${label}, ${termLabel(shorter)} term`, detail: `Payment rises to ${usd(short.monthlyPayment as number)} but you save ${usd((now.totalInterest as number) - (short.totalInterest as number))} in interest.` },
-      { title: `One point lower rate (${Math.max(0, p.defaultRate - 1)}%)`, detail: `Payment drops to ${usd(cheaper.monthlyPayment as number)}; interest falls by ${usd((now.totalInterest as number) - (cheaper.totalInterest as number))}.` },
+      { title: `One point lower rate (${lowerRate}%)`, detail: `Payment drops to ${usd(cheaper.monthlyPayment as number)}; interest falls by ${usd((now.totalInterest as number) - (cheaper.totalInterest as number))}.` },
     ],
     formula: e.formula?.(p),
     faq: [

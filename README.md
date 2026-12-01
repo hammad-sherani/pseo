@@ -75,7 +75,9 @@ npm run pipeline -- ingest data/keywords.example.csv   # Ahrefs / Semrush / Keyw
 npm run pipeline -- map                                 # rules first, Claude for leftovers
 npm run pipeline -- review                              # LLM mappings wait here for a human
 npm run pipeline -- approve <slug> ...                  # or --all; reject <slug> to drop
-npm run pipeline -- generate --limit 50                 # Claude writes the editorial copy
+npm run pipeline -- generate --limit 50                 # Claude writes the editorial copy (API key)
+npm run pipeline -- export --limit 10                   # ...or, without a key: write briefs,
+npm run pipeline -- import                              #    fill in the drafts, then review and save them
 npm run pipeline -- publish --per-day 200               # run daily (cron); releases the next batch
 npm run pipeline -- status
 ```
@@ -85,6 +87,7 @@ npm run pipeline -- status
 | ingest | Parses CSV, normalises and dedupes keywords (highest volume wins) | `scripts/pipeline/ingest.ts` |
 | map | Rule tables map keywords to an engine + params (unit aliases, loan presets, platform character limits). Keywords with the same engine+params *signature* become one page (biggest keyword primary, the rest secondary); signatures an existing page already serves are recorded as covered, not duplicated. Leftovers go to Claude in batches of 25 with a strict schema; its mappings land in `needs_review`. | `scripts/pipeline/map.ts` |
 | generate | Claude gets a facts sheet computed by the engine (defaults, results, chart rows, formula, worked examples) plus sibling intros to avoid, and returns `{intro, howTo, faq}`. Each draft is checked: every figure must appear in the facts (small integers excepted), copy-only overlap with siblings must stay under 50%, and the page must clear the site's indexing score. A failed draft gets one retry with the problems quoted back; a second failure is marked `failed` and retried on the next run. | `scripts/pipeline/generate.ts` |
+| export / import | The same step without an API key. `export` writes `data/pipeline/briefs.json` (git-ignored): the writing rules, and per page the facts sheet, sibling intros to avoid, any previous rejection reason and an empty `draft`. Fill in the drafts by hand or in a Claude Code session, then `import` runs each one through the same review as `generate`, in file order so later drafts are checked against earlier ones. Passing drafts become `generated`; failing ones are marked `failed` with the reasons, and the next `export` includes them again. Empty drafts are ignored. | `scripts/pipeline/handoff.ts` |
 | publish | Releases up to `--per-day` generated pages per UTC day, highest volume first. Writes `data/published-specs.json` (read by the site without a database), upserts rows when `PSEO_DATABASE_URL` is set, and calls `/api/revalidate` when `SITE_URL` and `REVALIDATE_SECRET` are set. | `scripts/pipeline/publish.ts` |
 
 **Claude settings** (`scripts/pipeline/llm.ts`): `claude-opus-5-5` (override with `PIPELINE_MODEL`), effort `medium`, structured output via `betaZodOutputFormat`, cached system prompt, and server-side refusal fallback (`fallbacks: "default"`), so a safety decline is retried on another model inside the same call. Credentials come from `ANTHROPIC_API_KEY`, or pass `--llm` to use an `ant auth login` profile. Without credentials, `map` still runs the rules and leaves the rest pending.

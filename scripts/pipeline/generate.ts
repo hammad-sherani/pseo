@@ -60,9 +60,21 @@ export function factsFor(spec: PageSpec) {
 const normNum = (n: string) => String(Number(n.replace(/,/g, "")));
 const NUM = /\d[\d,]*(?:\.\d+)?/g;
 
+/**
+ * Every figure in the facts. Walks the values instead of scanning the JSON
+ * text, where an array like [60,120,180] would read as one "thousands" number.
+ */
+function factNumbers(value: unknown, out = new Set<string>()): Set<string> {
+  if (typeof value === "number") out.add(String(value));
+  else if (typeof value === "string") for (const n of value.match(NUM) ?? []) out.add(normNum(n));
+  else if (Array.isArray(value)) value.forEach((v) => factNumbers(v, out));
+  else if (value && typeof value === "object") Object.values(value).forEach((v) => factNumbers(v, out));
+  return out;
+}
+
 /** Figures in the copy that the facts don't contain (small integers are always allowed). */
 export function unsupportedNumbers(ed: Editorial, facts: unknown): string[] {
-  const allowed = new Set((JSON.stringify(facts).match(NUM) ?? []).map(normNum));
+  const allowed = factNumbers(facts);
   const text = [ed.intro, ...ed.howTo, ...ed.faq.flatMap((f) => [f.q, f.a])].join(" ");
   const found = new Set((text.match(NUM) ?? []).map(normNum));
   return [...found].filter((n) => !allowed.has(n) && !(Number.isInteger(Number(n)) && Number(n) <= 10));
@@ -103,8 +115,11 @@ export function review(spec: PageSpec, ed: Editorial, siblings: PageSpec[]): Ver
   return { ok: problems.length === 0, problems, score, maxSimilarity: worst.copy };
 }
 
+/** Sibling intros the copy should not echo ("keyword: intro"). */
+export const avoidList = (siblings: PageSpec[]) => siblings.slice(0, 12).map((s) => `${s.keyword}: ${buildContent(s).intro}`);
+
 function userPrompt(spec: PageSpec, siblings: PageSpec[], feedback: string[]): string {
-  const avoid = siblings.slice(0, 12).map((s) => `- ${s.keyword}: ${buildContent(s).intro}`).join("\n");
+  const avoid = avoidList(siblings).map((a) => `- ${a}`).join("\n");
   return [
     `Write the copy for the page targeting "${spec.keyword}".`,
     `<facts>\n${JSON.stringify(factsFor(spec), null, 2)}\n</facts>`,
@@ -123,18 +138,26 @@ export interface GenerateOptions {
   onProgress?: (spec: PipelineSpec, verdict: Verdict | null) => void | Promise<void>;
 }
 
-export async function generate(state: PipelineState, llm: LlmClient, opts: GenerateOptions) {
-  const queue = state.specs
+/** Pages waiting for copy, highest volume first. Shared by generate and export. */
+export const copyQueue = (state: PipelineState, limit?: number) =>
+  state.specs
     .filter((s) => s.status === "approved" || s.status === "failed")
     .sort((a, b) => b.volume - a.volume)
-    .slice(0, opts.limit ?? Infinity);
+    .slice(0, limit ?? Infinity);
 
-  // Siblings are read at the time each page is reviewed, so pages finished
-  // earlier in the run count toward the duplicate check of later ones.
-  const siblingsOf = (spec: PipelineSpec): PageSpec[] => [
-    ...opts.existing.filter((s) => s.cluster === spec.cluster),
-    ...state.specs.filter((s) => s !== spec && s.cluster === spec.cluster && s.editorial && (s.status === "generated" || s.status === "published")),
-  ];
+/**
+ * Pages a new draft must not duplicate: live seed pages plus pipeline pages
+ * that already have copy. Read when each page is reviewed, so pages finished
+ * earlier in a run count toward the duplicate check of later ones.
+ */
+export const siblingsFor = (state: PipelineState, existing: PageSpec[], spec: PipelineSpec): PageSpec[] => [
+  ...existing.filter((s) => s.cluster === spec.cluster),
+  ...state.specs.filter((s) => s !== spec && s.cluster === spec.cluster && s.editorial && (s.status === "generated" || s.status === "published")),
+];
+
+export async function generate(state: PipelineState, llm: LlmClient, opts: GenerateOptions) {
+  const queue = copyQueue(state, opts.limit);
+  const siblingsOf = (spec: PipelineSpec) => siblingsFor(state, opts.existing, spec);
 
   await pool(queue, opts.concurrency ?? 4, async (spec) => {
     let feedback: string[] = [];

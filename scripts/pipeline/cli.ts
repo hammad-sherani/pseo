@@ -7,6 +7,8 @@
 //   npm run pipeline -- approve <slug>... | --all
 //   npm run pipeline -- reject <slug>...
 //   npm run pipeline -- generate [--limit 50] [--concurrency 4]
+//   npm run pipeline -- export [--limit 10]  # briefs to write by hand / in Claude Code, no API key
+//   npm run pipeline -- import [file]        # review and save the filled-in drafts
 //   npm run pipeline -- publish [--per-day 200]
 //   npm run pipeline -- status
 import fs from "node:fs";
@@ -14,11 +16,12 @@ import { PAGE_SPECS } from "../../src/db/seed-specs";
 import { assemblePages } from "../../src/lib/assemble";
 import { pagePath } from "../../src/seo";
 import { generate } from "./generate";
+import { exportBriefs, importDrafts, type BriefsFile } from "./handoff";
 import { ingestCsv } from "./ingest";
 import { anthropicLlm, MODEL } from "./llm";
 import { mapKeywords } from "./map";
 import { publishedSpecs, releaseBatch, revalidate } from "./publish";
-import { loadState, PUBLISHED_FILE, saveJson, saveState, STATE_FILE } from "./store";
+import { BRIEFS_FILE, loadState, PUBLISHED_FILE, saveJson, saveState, STATE_FILE } from "./store";
 
 const [command, ...rest] = process.argv.slice(2);
 const flag = (name: string, fallback?: number) => {
@@ -83,7 +86,7 @@ switch (command) {
   }
 
   case "generate": {
-    if (!hasCredentials && !rest.includes("--llm")) fail("generate needs Claude: set ANTHROPIC_API_KEY (or pass --llm to use an `ant auth login` profile).");
+    if (!hasCredentials && !rest.includes("--llm")) fail("generate needs Claude: set ANTHROPIC_API_KEY (or pass --llm to use an `ant auth login` profile). Without a key, use export, write the drafts, then import.");
     let done = 0;
     const queue = await generate(state, anthropicLlm(), {
       limit: flag("limit"),
@@ -98,6 +101,30 @@ switch (command) {
     });
     const failed = queue.filter((s) => s.status === "failed").length;
     console.log(`Generated ${queue.length - failed}/${queue.length}.${failed ? " Failed pages stay queued; run generate again to retry." : ""}`);
+    break;
+  }
+
+  case "export": {
+    const briefs = exportBriefs(state, PAGE_SPECS, flag("limit", 10));
+    if (!briefs.pages.length) {
+      console.log("No pages are waiting for copy. Run ingest and map first, or approve pending mappings.");
+      break;
+    }
+    saveJson(BRIEFS_FILE, briefs);
+    console.log(`Wrote ${briefs.pages.length} briefs to ${BRIEFS_FILE}: ${briefs.pages.map((p) => p.slug).join(", ")}`);
+    console.log("Fill in each page's draft (or ask Claude Code to), then run: npm run pipeline -- import");
+    break;
+  }
+
+  case "import": {
+    const file = positional[0] ?? BRIEFS_FILE;
+    if (!fs.existsSync(file)) fail(`No briefs file at ${file}. Run export first.`);
+    const results = importDrafts(state, PAGE_SPECS, JSON.parse(fs.readFileSync(file, "utf8")) as BriefsFile);
+    saveState(state);
+    if (!results.length) console.log("No filled-in drafts found; every draft's intro is empty.");
+    for (const r of results) console.log(`${r.outcome === "generated" ? "ok  " : r.outcome === "failed" ? "FAIL" : "skip"} ${r.slug} — ${r.detail}`);
+    const ok = results.filter((r) => r.outcome === "generated").length;
+    if (results.length) console.log(`Imported ${ok}/${results.length}.${ok < results.length ? " Fix the FAIL drafts and import again; run publish when ready." : " Run publish to release them."}`);
     break;
   }
 
@@ -138,5 +165,5 @@ switch (command) {
   }
 
   default:
-    console.log("Commands: ingest <csv> · map [--no-llm|--llm] · review · approve <slug...>|--all · reject <slug...> · generate [--limit N] [--concurrency N] · publish [--per-day N] · status");
+    console.log("Commands: ingest <csv> · map [--no-llm|--llm] · review · approve <slug...>|--all · reject <slug...> · generate [--limit N] [--concurrency N] · export [--limit N] · import [file] · publish [--per-day N] · status");
 }

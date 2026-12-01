@@ -50,7 +50,8 @@ Object.assign(UNIT_ALIASES, {
 const CHART_VALUES: Record<string, number[]> = {
   c: [-40, -10, 0, 20, 25, 37, 100, 180],
   f: [-40, 0, 32, 50, 72, 98.6, 212, 350],
-  k: [0, 233.15, 273.15, 293.15, 310.15, 373.15],
+  // Eight values like the others: worked examples read indexes 2, 5 and the last.
+  k: [0, 233.15, 273.15, 293.15, 310.15, 373.15, 473.15, 573.15],
 };
 
 export function unitParams(category: string, from: string, to: string): UnitParams {

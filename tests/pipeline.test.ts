@@ -5,6 +5,7 @@ import { assemblePages } from "@/lib/assemble";
 import { ingestCsv, parseCsv } from "../scripts/pipeline/ingest";
 import { mapKeywords, ruleMap } from "../scripts/pipeline/map";
 import { generate, review, unsupportedNumbers, type Editorial } from "../scripts/pipeline/generate";
+import { exportBriefs, importDrafts } from "../scripts/pipeline/handoff";
 import { publishedSpecs, releaseBatch } from "../scripts/pipeline/publish";
 import { emptyState } from "../scripts/pipeline/store";
 import type { LlmClient } from "../scripts/pipeline/llm";
@@ -129,6 +130,11 @@ describe("generation", () => {
     expect(unsupportedNumbers({ ...ed, faq: [{ q: "Rate?", a: "About 8.2%, divided by 12, over 3 steps." }] }, facts)).toEqual([]);
   });
 
+  it("reads each value of a list in the facts as its own figure", () => {
+    const ed = { ...fakeCopy("rv loan calculator"), faq: [{ q: "Terms?", a: "Up to 240 months, or $5,000,000 at most." }] };
+    expect(unsupportedNumbers(ed, { presets: { termOptions: [60, 120, 180, 240], maxAmount: 5000000 } })).toEqual([]);
+  });
+
   it("retries with feedback when a draft invents numbers, then saves the clean draft", async () => {
     const state = spec();
     await mapKeywords(state, PAGE_SPECS);
@@ -170,6 +176,69 @@ describe("generation", () => {
     await mapKeywords(state, PAGE_SPECS);
     await generate(state, fakeLlm((u) => fakeCopy(/targeting "(.+?)"/.exec(u)![1])), { existing: PAGE_SPECS });
     for (const s of state.specs) expect(review(s, s.editorial as Editorial, PAGE_SPECS.filter((p) => p.cluster === s.cluster)).ok).toBe(true);
+  });
+});
+
+describe("export and import (no API key)", () => {
+  const mapped = async () => {
+    const state = stateWith("keyword,volume\nrv loan calculator,27100\nmotorcycle loan calculator,22200\n");
+    await mapKeywords(state, PAGE_SPECS);
+    return state;
+  };
+
+  it("exports a brief per queued page with engine facts and empty drafts", async () => {
+    const state = await mapped();
+    const file = exportBriefs(state, PAGE_SPECS, 1);
+    expect(file.pages.map((p) => p.slug)).toEqual(["rv-loan-calculator"]);
+    const [brief] = file.pages;
+    expect(brief.facts.keyword).toBe("rv loan calculator");
+    expect(brief.facts.workedExamples.length).toBeGreaterThan(0);
+    expect(brief.avoid.some((a) => a.startsWith("auto loan calculator:"))).toBe(true);
+    expect(brief.draft).toEqual({ intro: "", howTo: [], faq: [] });
+    expect(file.instructions).toContain("use only figures that appear in the FACTS block");
+  });
+
+  it("saves drafts that pass review and fails ones with invented figures", async () => {
+    const state = await mapped();
+    const file = exportBriefs(state, PAGE_SPECS);
+    file.pages[0].draft = fakeCopy("rv loan calculator");
+    file.pages[1].draft = fakeCopy("motorcycle loan calculator", " at 7.9% APR");
+    const results = importDrafts(state, PAGE_SPECS, file);
+    expect(results.map((r) => r.outcome)).toEqual(["generated", "failed"]);
+    expect(results[1].detail).toContain("These figures are not in FACTS, remove or replace them: 7.9.");
+    expect(state.specs.find((s) => s.slug === "rv-loan-calculator")!.status).toBe("generated");
+    // A failed page is exported again, with the reason attached.
+    const retry = exportBriefs(state, PAGE_SPECS);
+    expect(retry.pages.map((p) => p.slug)).toEqual(["motorcycle-loan-calculator"]);
+    expect(retry.pages[0].previousProblems).toContain("7.9");
+  });
+
+  it("checks later drafts in a file against earlier ones for duplicate copy", async () => {
+    const state = await mapped();
+    const file = exportBriefs(state, PAGE_SPECS);
+    const same = fakeCopy("loan calculator");
+    file.pages.forEach((p) => (p.draft = same));
+    expect(importDrafts(state, PAGE_SPECS, file).map((r) => r.outcome)).toEqual(["generated", "failed"]);
+  });
+
+  it("ignores empty drafts and skips pages that are not waiting for copy", async () => {
+    const state = await mapped();
+    const file = exportBriefs(state, PAGE_SPECS);
+    file.pages[0].draft = fakeCopy("rv loan calculator");
+    expect(importDrafts(state, PAGE_SPECS, file)).toHaveLength(1);
+    // Importing the same file again must not overwrite the saved copy.
+    expect(importDrafts(state, PAGE_SPECS, file)).toEqual([
+      { slug: "rv-loan-calculator", outcome: "skipped", detail: "page is generated, not waiting for copy" },
+    ]);
+  });
+
+  it("rejects malformed drafts without crashing", async () => {
+    const state = await mapped();
+    const file = exportBriefs(state, PAGE_SPECS, 1);
+    file.pages[0].draft = { intro: "Some intro text", howTo: "not a list" } as never;
+    const [r] = importDrafts(state, PAGE_SPECS, file);
+    expect(r.outcome).toBe("failed");
+    expect(r.detail).toMatch(/^Draft is malformed/);
   });
 });
 

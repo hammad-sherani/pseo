@@ -28,6 +28,16 @@ describe("loan engine", () => {
 });
 
 describe("units engine", () => {
+  it("shows a direct formula for every temperature pair", () => {
+    const formula = (from: string, to: string) =>
+      unitsEngine.formula!({ category: "temperature", from, to, defaultValue: 0, chartValues: [0] });
+    expect(formula("c", "k")).toBe("K = °C + 273.15");
+    expect(formula("k", "f")).toBe("°F = (K − 273.15) × 9/5 + 32");
+    for (const [a, b] of [["c", "f"], ["f", "c"], ["c", "k"], ["k", "c"], ["f", "k"], ["k", "f"]]) {
+      expect(formula(a, b)).not.toMatch(/Celsius to Celsius|then/);
+    }
+  });
+
   it("converts mass, length and temperature exactly", () => {
     expect(convert("mass", "kg", "lb", 1)).toBeCloseTo(2.20462262, 6);
     expect(convert("length", "in", "cm", 1)).toBeCloseTo(2.54, 10);

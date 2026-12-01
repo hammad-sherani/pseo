@@ -1,0 +1,2187 @@
+[
+  {
+    "slug": "1000-word-essay-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "1000 word essay counter",
+    "secondary": [],
+    "volume": 1300,
+    "params": {
+      "focus": "words",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 1000,
+      "context": "essay"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Keep a 1000-word essay on target. The counter tracks your word count as you write, shows how many words remain, and estimates reading time at 238 words per minute. A 1000-word essay is about four double-spaced pages and takes around four minutes to read, which this tool lets you check as you draft.",
+      "howTo": [
+        "Paste the essay body, leaving out the title and reference list unless your brief counts them.",
+        "Check the words-left figure against 1000.",
+        "Use the paragraph count to balance the introduction, body and conclusion."
+      ],
+      "faq": [
+        {
+          "q": "How many paragraphs is a 1000-word essay?",
+          "a": "Usually five to eight: an introduction, several body paragraphs of similar length, and a conclusion."
+        },
+        {
+          "q": "How many pages is 1000 words?",
+          "a": "About four pages double-spaced or two single-spaced, depending on font and margins."
+        },
+        {
+          "q": "Can I go over 1000 words?",
+          "a": "Many instructors accept a small margin either way, but some penalise any overage. Check your assignment brief."
+        },
+        {
+          "q": "How long does it take to read aloud?",
+          "a": "At a presentation pace of 130 words per minute, about eight minutes."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "1500-word-essay-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "1500 word essay counter",
+    "secondary": [],
+    "volume": 600,
+    "params": {
+      "focus": "words",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 1500,
+      "context": "essay"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Track a 1500-word essay as you write. The counter shows words used and remaining, sentences, paragraphs and reading time at 238 words per minute. At around six double-spaced pages, a 1500-word essay has room for a structured argument, and the paragraph count helps you keep its sections in proportion.",
+      "howTo": [
+        "Paste the essay body.",
+        "Compare the word count with the 1500 target.",
+        "Use the paragraph and sentence counts to spot sections that run long."
+      ],
+      "faq": [
+        {
+          "q": "How many paragraphs is a 1500-word essay?",
+          "a": "Typically eight to ten, with body paragraphs of similar length."
+        },
+        {
+          "q": "How many pages is 1500 words?",
+          "a": "About six pages double-spaced or three single-spaced."
+        },
+        {
+          "q": "How should I split the words between sections?",
+          "a": "A common plan is a short introduction and conclusion, roughly a tenth of the total each, with the body taking the rest."
+        },
+        {
+          "q": "How long does it take to read?",
+          "a": "About six minutes at 238 words per minute."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2000-word-essay-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "2000 word essay counter",
+    "secondary": [],
+    "volume": 500,
+    "params": {
+      "focus": "words",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 2000,
+      "context": "essay"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Hit a 2000-word target on longer essays, reports, dissertation chapters and coursework. The counter tracks words used and words remaining as you type, along with paragraphs, sentences and reading time at 238 words per minute. A 2000-word essay runs to about eight double-spaced pages, so the structure matters as much as the total, and the paragraph count shows whether one section is swallowing the rest.",
+      "howTo": [
+        "Paste the full essay or one section at a time.",
+        "Compare the word count with the 2000 target.",
+        "Check that the body paragraphs carry most of the words, not the introduction.",
+        "Trim repeated points before cutting evidence; examples and quotations usually earn their words."
+      ],
+      "faq": [
+        {
+          "q": "How many paragraphs is a 2000-word essay?",
+          "a": "Often ten or more, depending on how many points you develop. Aim for body paragraphs of broadly similar length."
+        },
+        {
+          "q": "How many pages is 2000 words?",
+          "a": "About eight pages double-spaced or four single-spaced, depending on font size and margins."
+        },
+        {
+          "q": "Do references and footnotes count?",
+          "a": "Usually the reference list does not, while in-text citations do. Follow your institution's word-count rules, which are normally in the module handbook."
+        },
+        {
+          "q": "How long does it take to read?",
+          "a": "Around eight minutes at 238 words per minute."
+        },
+        {
+          "q": "What if I am far over the limit?",
+          "a": "Cut whole points rather than trimming every sentence. Removing one weak argument saves more words and keeps the essay focused."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "250-word-essay-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "250 word essay counter",
+    "secondary": [],
+    "volume": 700,
+    "params": {
+      "focus": "words",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 250,
+      "context": "essay"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Write a 250-word essay or short answer without guessing. The counter shows your word count, how many words remain and how many sentences you have used. A 250-word piece is about one double-spaced page, so every sentence has to earn its place.",
+      "howTo": [
+        "Paste the answer or short essay.",
+        "Check the words-left figure against 250.",
+        "Cut filler phrases first; with so few words, each sentence should make one clear point."
+      ],
+      "faq": [
+        {
+          "q": "How many paragraphs is 250 words?",
+          "a": "Usually two or three, or a single paragraph for scholarship and application answers."
+        },
+        {
+          "q": "How many pages is 250 words?",
+          "a": "About one page double-spaced, or half a page single-spaced."
+        },
+        {
+          "q": "Where are 250-word limits common?",
+          "a": "College application short answers, scholarship questions, abstracts and exam responses often use limits around this size."
+        },
+        {
+          "q": "Does the title count?",
+          "a": "Usually not. Check the instructions; online application forms often count everything you type into the box."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "business-loan-calculator",
+    "cluster": "finance",
+    "engine": "loan",
+    "keyword": "business loan calculator",
+    "secondary": [
+      "sba loan calculator"
+    ],
+    "volume": 62700,
+    "params": {
+      "loanLabel": "Business loan",
+      "defaultAmount": 100000,
+      "maxAmount": 5000000,
+      "defaultRate": 9,
+      "defaultTermMonths": 60,
+      "termOptions": [
+        12,
+        36,
+        60,
+        84,
+        120
+      ],
+      "showDownPayment": false
+    },
+    "editorial": {
+      "intro": "Estimate the monthly payment on a term loan for equipment, inventory, expansion or working capital. Enter the amount, the APR and the term to see the payment, total interest and how the balance falls each year. At the default $100,000 over 60 months at 9%, the payment is $2,075.84.",
+      "howTo": [
+        "Enter the amount you plan to borrow, before any fees the lender deducts.",
+        "Type the APR from your term sheet; lenders quote a range based on credit and time in business.",
+        "Pick a term and compare the monthly payment with what your cash flow can carry."
+      ],
+      "faq": [
+        {
+          "q": "Does this work for SBA loans?",
+          "a": "Yes for the payment. SBA 7(a) loans are amortized like other term loans, so enter the amount, rate and term from your offer. Guarantee and packaging fees are not included."
+        },
+        {
+          "q": "Should I pick a shorter term?",
+          "a": "Only if cash flow allows it. In the example above a 3-year term raises the payment to $3,179.97 but saves $10,071.09 in interest."
+        },
+        {
+          "q": "What is not included in the payment?",
+          "a": "Origination fees, closing costs and any collateral or insurance requirements. Ask the lender for the total cost of the loan alongside the APR."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "celsius-to-kelvin",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "celsius to kelvin",
+    "secondary": [],
+    "volume": 33000,
+    "params": {
+      "category": "temperature",
+      "from": "c",
+      "to": "k",
+      "defaultValue": 20,
+      "chartValues": [
+        -40,
+        -10,
+        0,
+        20,
+        25,
+        37,
+        100,
+        180
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert Celsius to Kelvin for physics, chemistry and engineering work. Add 273.15 to a Celsius temperature and you have Kelvin, so 20 °C is 293.15 K and body temperature of 37 °C is 310.15 K. Enter Celsius and the Kelvin value appears instantly.",
+      "howTo": [
+        "Enter the temperature in degrees Celsius; negative values work.",
+        "Keep Kelvin as the target unit.",
+        "Read the result. Kelvin is written without a degree sign."
+      ],
+      "faq": [
+        {
+          "q": "What is the formula for Celsius to Kelvin?",
+          "a": "K = °C + 273.15. The two scales use the same size of degree, so only the starting point differs."
+        },
+        {
+          "q": "What is absolute zero in Celsius?",
+          "a": "−273.15 °C, which is 0 K. Nothing can be colder."
+        },
+        {
+          "q": "Why do scientists use Kelvin?",
+          "a": "Kelvin starts at absolute zero, so it has no negative values. Gas laws and other formulas need that kind of scale."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cm-to-meters",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "cm to meters",
+    "secondary": [],
+    "volume": 40000,
+    "params": {
+      "category": "length",
+      "from": "cm",
+      "to": "m",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert centimeters to meters for height, room plans, fabric and school problems. A centimeter is a hundredth of a meter, so 50 cm is 0.5 m and 1000 cm is 10 m. Enter centimeters and the meter value appears instantly.",
+      "howTo": [
+        "Enter the length in centimeters.",
+        "Keep meters as the target unit.",
+        "Shortcut: move the decimal point two places to the left."
+      ],
+      "faq": [
+        {
+          "q": "How many meters is 100 cm?",
+          "a": "Exactly 1 meter; centi means one hundredth."
+        },
+        {
+          "q": "How do I write my height in meters?",
+          "a": "Divide your height in centimeters by 100. Doctors and passports in many countries use this format."
+        },
+        {
+          "q": "Why use meters instead of centimeters?",
+          "a": "Meters suit room sizes and distances, while centimeters suit smaller objects. Both are the same system, so switching is just moving the decimal point."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cups-to-liters",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "cups to liters",
+    "secondary": [],
+    "volume": 12000,
+    "params": {
+      "category": "volume",
+      "from": "cup",
+      "to": "l",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert US cups to liters for batch cooking, punch bowls and metric containers. A cup is about 0.236588 liters, so 10 cups is 2.36588 L and 5 cups is 1.18294 L. Enter cups and see liters instantly.",
+      "howTo": [
+        "Enter the number of cups.",
+        "Keep liters as the target, or switch to milliliters for smaller amounts.",
+        "Round to one decimal place for most kitchen jugs."
+      ],
+      "faq": [
+        {
+          "q": "How many liters is a cup?",
+          "a": "About 0.236588 liters, a little under a quarter liter."
+        },
+        {
+          "q": "How many cups make a liter?",
+          "a": "Just over four US cups."
+        },
+        {
+          "q": "Can I use this for dry ingredients?",
+          "a": "Only as a volume. Dry ingredients are better weighed in grams because cups pack differently."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "cups-to-ml",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "cups to ml",
+    "secondary": [
+      "how many ml in a cup"
+    ],
+    "volume": 89000,
+    "params": {
+      "category": "volume",
+      "from": "cup",
+      "to": "ml",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert US cups to milliliters when a recipe uses cups and your measuring jug is metric. One US cup is about 236.588 mL, so 5 cups is 1182.94 mL. Enter cups, including fractions as decimals, and get milliliters you can measure accurately.",
+      "howTo": [
+        "Enter the number of cups; decimals work for part of a cup.",
+        "Keep milliliters as the target, or switch to liters for large batches.",
+        "Round to the nearest line on your jug; a few milliliters rarely matter in cooking."
+      ],
+      "faq": [
+        {
+          "q": "How many mL are in a cup?",
+          "a": "A US customary cup holds about 236.588 milliliters."
+        },
+        {
+          "q": "Is a metric cup the same as a US cup?",
+          "a": "No. The metric cup used in Australia and elsewhere is slightly larger, so a recipe from those countries needs a little more liquid per cup."
+        },
+        {
+          "q": "Can I convert flour cups to grams with this?",
+          "a": "No. Cups are volume, so a cup of flour and a cup of sugar weigh different amounts. Use a recipe's gram weights when it gives them."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "fahrenheit-to-kelvin",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "fahrenheit to kelvin",
+    "secondary": [],
+    "volume": 14000,
+    "params": {
+      "category": "temperature",
+      "from": "f",
+      "to": "k",
+      "defaultValue": 50,
+      "chartValues": [
+        -40,
+        0,
+        32,
+        50,
+        72,
+        98.6,
+        212,
+        350
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert Fahrenheit to Kelvin for science homework, engineering specs and gas-law problems. Subtract 32, multiply by 5/9, then add 273.15. Freezing water at 32 °F is 273.15 K, body temperature of 98.6 °F is 310.15 K, and a 350 °F oven is 449.817 K.",
+      "howTo": [
+        "Enter the temperature in degrees Fahrenheit.",
+        "Keep Kelvin as the target unit.",
+        "Read the Kelvin value, which has no degree sign."
+      ],
+      "faq": [
+        {
+          "q": "What is the Fahrenheit to Kelvin formula?",
+          "a": "K = (°F − 32) × 5/9 + 273.15. The first part converts to Celsius and the last step shifts to Kelvin."
+        },
+        {
+          "q": "Can I skip Celsius?",
+          "a": "The formula above does it in one line; it is the same calculation the converter runs."
+        },
+        {
+          "q": "Why does physics use Kelvin?",
+          "a": "Kelvin starts at absolute zero, so temperature ratios and gas laws work correctly only on that scale."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "feet-to-inches",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "feet to inches",
+    "secondary": [
+      "how many inches in a foot"
+    ],
+    "volume": 93000,
+    "params": {
+      "category": "length",
+      "from": "ft",
+      "to": "in",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert feet to inches for height, furniture, lumber and screen sizes. A foot has 12 inches, so 5 feet is 60 inches and 10 feet is 120 inches. Enter feet with a decimal for part of a foot and get the inch total straight away.",
+      "howTo": [
+        "Enter the length in feet; decimals give part of a foot.",
+        "Keep inches as the target unit.",
+        "For a height like 5 ft 8 in, convert the feet and add the extra inches."
+      ],
+      "faq": [
+        {
+          "q": "How many inches are in a foot?",
+          "a": "Exactly 12. The foot and the inch are both US customary units with a fixed relationship."
+        },
+        {
+          "q": "How many inches is 5 feet?",
+          "a": "5 × 12, which is 60 inches."
+        },
+        {
+          "q": "What does a decimal foot mean?",
+          "a": "The decimal is a fraction of a foot, not inches. Half a foot is 6 inches, so five and a half feet is 5 feet 6 inches."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "feet-to-meters",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "feet to meters",
+    "secondary": [],
+    "volume": 200000,
+    "params": {
+      "category": "length",
+      "from": "ft",
+      "to": "m",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert feet to meters for room dimensions, building plans, ceiling heights and travel. A foot is exactly 0.3048 m, so a 10-foot ceiling is 3.048 meters. Enter feet and get meters immediately, plus a chart of common lengths you can print or keep open while you measure.",
+      "howTo": [
+        "Enter the length in feet. Use decimals for part of a foot.",
+        "Leave meters as the target, or pick centimeters when you need more precision.",
+        "Read the answer, or scan the chart for round numbers."
+      ],
+      "faq": [
+        {
+          "q": "What is the exact feet to meters factor?",
+          "a": "One foot equals exactly 0.3048 meters. Multiply feet by 0.3048 and you have meters, with no rounding hidden in the factor."
+        },
+        {
+          "q": "How do I convert square feet to square meters?",
+          "a": "Area needs the factor squared, so a length conversion is not enough. Convert each side to meters first, then multiply them to get square meters."
+        },
+        {
+          "q": "How many meters is 50 feet?",
+          "a": "50 ft is 15.24 m. That is roughly the length of a city bus or a backyard pool."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "feet-to-miles",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "feet to miles",
+    "secondary": [],
+    "volume": 18000,
+    "params": {
+      "category": "length",
+      "from": "ft",
+      "to": "mi",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert feet to miles for trail elevation notes, runway lengths and property surveys. A mile is five thousand two hundred eighty feet, so 1000 ft is only 0.189394 miles. Enter feet and get the distance in miles instantly.",
+      "howTo": [
+        "Enter the distance in feet.",
+        "Keep miles as the target, or switch to kilometers for metric maps.",
+        "For small results, consider yards or feet instead; fractions of a mile are hard to picture."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert feet to miles?",
+          "a": "Divide by the number of feet in a mile, five thousand two hundred eighty, or multiply by 0.000189394."
+        },
+        {
+          "q": "How many miles is 1000 feet?",
+          "a": "About 0.189394 miles, a little under a fifth of a mile."
+        },
+        {
+          "q": "Why is the answer so small?",
+          "a": "A foot is a short unit and a mile is long, so even thousands of feet are only a fraction of a mile."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gallons-to-liters",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "gallons to liters",
+    "secondary": [],
+    "volume": 60000,
+    "params": {
+      "category": "volume",
+      "from": "gal",
+      "to": "l",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert US gallons to liters for fuel, water tanks, paint and aquariums. One US gallon is about 3.78541 L, so 10 gallons is 37.8541 liters and 5 gallons is 18.9271 liters. Enter gallons and the liter figure updates as you type.",
+      "howTo": [
+        "Enter the volume in US gallons.",
+        "Keep liters as the target unit, or choose milliliters for small amounts.",
+        "Check whether your source uses US or imperial gallons before you rely on the result."
+      ],
+      "faq": [
+        {
+          "q": "How many liters are in a US gallon?",
+          "a": "About 3.78541 liters."
+        },
+        {
+          "q": "Is a UK gallon the same?",
+          "a": "No. The imperial gallon used in the UK is larger than the US gallon, so the same number of UK gallons is more liters."
+        },
+        {
+          "q": "How do I compare fuel prices per gallon and per liter?",
+          "a": "Divide the price per gallon by 3.78541 to get the price per liter."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "grams-to-kg",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "grams to kg",
+    "secondary": [],
+    "volume": 27000,
+    "params": {
+      "category": "mass",
+      "from": "g",
+      "to": "kg",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert grams to kilograms for nutrition totals, parcel weights and lab measurements. There are 1000 grams in a kilogram, so 1000 g is 1 kg and 50 g is 0.05 kg. Enter grams and get kilograms without counting decimal places.",
+      "howTo": [
+        "Enter the mass in grams.",
+        "Keep kilograms as the target unit.",
+        "Shortcut: move the decimal point three places to the left."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert grams to kg?",
+          "a": "Divide by 1000."
+        },
+        {
+          "q": "How many kg is 50 grams?",
+          "a": "0.05 kilograms, about the weight of a hen's egg."
+        },
+        {
+          "q": "Why do shipping sites ask for kilograms?",
+          "a": "Couriers price by weight bands in kilograms, so package weights in grams need converting first."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "grams-to-ounces",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "grams to ounces",
+    "secondary": [],
+    "volume": 74000,
+    "params": {
+      "category": "mass",
+      "from": "g",
+      "to": "oz",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert grams to ounces for food labels, recipe scaling and package weights. One gram is about 0.035274 ounces, so 1000 g comes to 35.274 oz and 50 g is 1.7637 oz. Enter grams and read the ounces instantly.",
+      "howTo": [
+        "Enter the weight in grams.",
+        "Keep ounces as the target, or switch to pounds for heavier items.",
+        "Round the ounce figure to the precision your recipe needs."
+      ],
+      "faq": [
+        {
+          "q": "How many ounces is 50 grams?",
+          "a": "About 1.7637 ounces, a little under two."
+        },
+        {
+          "q": "Why do labels show both grams and ounces?",
+          "a": "US labels show both systems. The gram figure is usually the exact one, and the ounce figure is rounded from it."
+        },
+        {
+          "q": "Grams to fluid ounces?",
+          "a": "That needs the density of the liquid. This converter turns weight into weight, not into volume."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "grams-to-pounds",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "grams to pounds",
+    "secondary": [],
+    "volume": 40000,
+    "params": {
+      "category": "mass",
+      "from": "g",
+      "to": "lb",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert grams to pounds for product weights, luggage, shipping and grocery comparisons. One gram is about 0.00220462 lb, so 1000 g is 2.20462 lb and 50 g is 0.110231 lb. Enter grams and read pounds instantly.",
+      "howTo": [
+        "Enter the weight in grams.",
+        "Keep pounds as the target, or switch to ounces for light items.",
+        "Round to two decimal places for everyday use."
+      ],
+      "faq": [
+        {
+          "q": "How many pounds is 1000 grams?",
+          "a": "About 2.20462 pounds, because 1000 grams is one kilogram."
+        },
+        {
+          "q": "Is it easier to convert to ounces?",
+          "a": "For small amounts, yes. A few hundred grams reads more naturally in ounces; use the grams to ounces converter."
+        },
+        {
+          "q": "Why is the factor so small?",
+          "a": "A gram is tiny compared with a pound, so it takes several hundred grams to make one pound."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-many-cups-in-a-liter",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "how many cups in a liter",
+    "secondary": [],
+    "volume": 18000,
+    "params": {
+      "category": "volume",
+      "from": "l",
+      "to": "cup",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "A liter holds about 4.22675 US cups. Use this converter to turn liters into cups for soups, drinks and metric recipes: 5 liters is 21.1338 cups and 10 liters is 42.2675 cups. Enter liters and see the cups instantly.",
+      "howTo": [
+        "Enter the volume in liters.",
+        "Keep US cups as the target unit.",
+        "Round to the nearest quarter cup when measuring by hand."
+      ],
+      "faq": [
+        {
+          "q": "How many cups are in a liter?",
+          "a": "About 4.22675 US cups, just over four."
+        },
+        {
+          "q": "How many cups is a 2 liter bottle?",
+          "a": "About eight and a half US cups. Enter 2 for the exact figure."
+        },
+        {
+          "q": "Would a metric cup change the answer?",
+          "a": "Yes. Metric cups are slightly bigger than US cups, so a liter holds a little fewer of them."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-many-feet-in-a-mile",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "how many feet in a mile",
+    "secondary": [
+      "miles to feet"
+    ],
+    "volume": 132000,
+    "params": {
+      "category": "length",
+      "from": "mi",
+      "to": "ft",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "A mile is 5,280 feet. Use this converter to turn miles into feet for hiking elevation notes, property boundaries, track distances or school problems. Enter any number of miles and the feet appear instantly: 5 miles is 26,400 feet and 10 miles is 52,800 feet.",
+      "howTo": [
+        "Enter the number of miles, using decimals for part of a mile.",
+        "Keep feet as the result unit.",
+        "Switch the target to yards or inches if your problem asks for them."
+      ],
+      "faq": [
+        {
+          "q": "Why is a mile 5,280 feet?",
+          "a": "The statute mile was fixed long ago as eight furlongs, and a furlong is a set number of feet. The result of that definition is 5,280 feet."
+        },
+        {
+          "q": "How many feet is 5 miles?",
+          "a": "26,400 feet. Multiply the miles by 5,280."
+        },
+        {
+          "q": "How many steps are in a mile?",
+          "a": "It depends on stride length. Divide 5,280 by your stride in feet to estimate; most adults take a couple of thousand steps."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-many-ounces-in-a-pound",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "how many ounces in a pound",
+    "secondary": [
+      "pounds to ounces"
+    ],
+    "volume": 336000,
+    "params": {
+      "category": "mass",
+      "from": "lb",
+      "to": "oz",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "There are 16 ounces in a pound, so converting pounds to ounces is a single multiplication. Use it for recipes that list weights in ounces, postal and shipping limits, or reading baby weights. Enter pounds and see the ounces instantly: 10 lb is 160 oz.",
+      "howTo": [
+        "Enter the weight in pounds; decimals work for part of a pound.",
+        "Keep ounces as the target unit to see the answer in ounces.",
+        "For a weight like 3 pounds 4 ounces, convert the pounds and then add the leftover ounces yourself."
+      ],
+      "faq": [
+        {
+          "q": "Why are there 16 ounces in a pound?",
+          "a": "The avoirdupois pound used for everyday weights in the US and UK is divided into 16 ounces. It is a fixed definition, so every pound converts to exactly 16 ounces."
+        },
+        {
+          "q": "Are fluid ounces the same as ounces?",
+          "a": "No. A fluid ounce measures volume and an ounce measures weight. They only line up for water and liquids of similar density, so do not swap them for flour, sugar or oil."
+        },
+        {
+          "q": "Is a troy pound different?",
+          "a": "Yes. Gold and silver are weighed in troy units, and a troy pound holds fewer troy ounces than an ordinary pound holds ounces. This converter uses the everyday avoirdupois pound."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "inches-to-cm",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "inches to cm",
+    "secondary": [
+      "how many cm in an inch"
+    ],
+    "volume": 490000,
+    "params": {
+      "category": "length",
+      "from": "in",
+      "to": "cm",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Turn inches into centimeters for screen sizes, clothing measurements, picture frames and DIY plans. One inch is exactly 2.54 cm, so a 10-inch tablet measures 25.4 cm across its diagonal. Type any length in inches and the centimeter value appears straight away, with a ready-made chart below.",
+      "howTo": [
+        "Type the length in inches, using decimals for fractions of an inch.",
+        "Leave the target unit on centimeters, or switch to meters or millimeters for very large or very small items.",
+        "Copy the centimeter figure or read it off the chart for common sizes."
+      ],
+      "faq": [
+        {
+          "q": "How many cm are in an inch?",
+          "a": "Exactly 2.54 centimeters. The inch has been defined in terms of the centimeter by international agreement, so the factor is exact rather than rounded."
+        },
+        {
+          "q": "How do I convert inches to cm without a calculator?",
+          "a": "Multiply the inches by 2.54. For 50 inches that gives 127 cm. For a rough mental estimate, take two and a half times the inch figure and add a little."
+        },
+        {
+          "q": "How do I convert a height in feet and inches to cm?",
+          "a": "First turn the whole height into inches, then multiply by 2.54. Use the feet to inches converter for the first step if you prefer to stay exact."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "inches-to-feet",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "inches to feet",
+    "secondary": [],
+    "volume": 90000,
+    "params": {
+      "category": "length",
+      "from": "in",
+      "to": "ft",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Turn a measurement in inches into feet for room sizes, TV stands, fabric and lumber lists. Every foot holds twelve inches, so 50 inches is 4.16667 feet. Enter inches and see feet as a decimal, then use the tips below to split the result into feet and inches.",
+      "howTo": [
+        "Enter the length in inches.",
+        "Keep feet as the target unit.",
+        "To write it as feet and inches, take the whole number of feet, then multiply the decimal part by twelve."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert inches to feet by hand?",
+          "a": "Divide by twelve. Each foot holds twelve inches, so the whole-number part of the answer is feet and the remainder is inches."
+        },
+        {
+          "q": "How many feet is 50 inches?",
+          "a": "4.16667 feet, which is 4 feet 2 inches."
+        },
+        {
+          "q": "Why does the answer have so many decimals?",
+          "a": "Dividing by twelve rarely comes out even. The converter shows six significant digits; round to what your tape measure can read."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "instagram-caption-character-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "instagram caption character counter",
+    "secondary": [],
+    "volume": 4400,
+    "params": {
+      "focus": "characters",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 2200,
+      "context": "Instagram caption"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Write Instagram captions that fit. Instagram allows up to 2,200 characters per caption, and this counter shows how many you have used and how many remain as you type. It also counts words, hashtags in your text and line breaks, so you can see whether your hook lands before the caption is cut off in the feed.",
+      "howTo": [
+        "Paste or write your caption, including emojis and hashtags.",
+        "Watch the characters-left figure count down from 2,200.",
+        "Put the most important words in the first line, since the feed shows only the opening of a caption before \"more\"."
+      ],
+      "faq": [
+        {
+          "q": "What is the Instagram caption character limit?",
+          "a": "2,200 characters, including spaces, emojis and hashtags."
+        },
+        {
+          "q": "Do emojis count as more than one character?",
+          "a": "Many emojis are stored as two or more characters, so they can use up the limit faster than letters. The counter shows the same length a typical web form would."
+        },
+        {
+          "q": "Do hashtags count toward the limit?",
+          "a": "Yes. Hashtags are part of the caption text, so every character of them counts. Instagram also caps how many hashtags a post can use."
+        },
+        {
+          "q": "How long should a caption be?",
+          "a": "It depends on the post. Short captions suit striking photos; longer ones suit tutorials and stories. Either way, the first line has to earn the tap on \"more\"."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kelvin-to-celsius",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "kelvin to celsius",
+    "secondary": [],
+    "volume": 27000,
+    "params": {
+      "category": "temperature",
+      "from": "k",
+      "to": "c",
+      "defaultValue": 293.15,
+      "chartValues": [
+        0,
+        233.15,
+        273.15,
+        293.15,
+        310.15,
+        373.15,
+        473.15,
+        573.15
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert Kelvin to Celsius when lab results, data sheets or physics problems give temperatures in Kelvin. Subtract 273.15: 293.15 K is 20 °C, 273.15 K is the freezing point of water at 0 °C, and 373.15 K is its boiling point at 100 °C.",
+      "howTo": [
+        "Enter the temperature in Kelvin.",
+        "Keep Celsius as the target unit.",
+        "Read the result in degrees Celsius; values below 273.15 K are below freezing."
+      ],
+      "faq": [
+        {
+          "q": "What is the formula for Kelvin to Celsius?",
+          "a": "°C = K − 273.15."
+        },
+        {
+          "q": "Can a Kelvin temperature be negative?",
+          "a": "No. The Kelvin scale starts at absolute zero, so any negative input is a mistake in the data."
+        },
+        {
+          "q": "Is a Kelvin the same size as a degree Celsius?",
+          "a": "Yes. A change of one kelvin equals a change of one degree Celsius, so temperature differences are the same on both scales."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kelvin-to-fahrenheit",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "kelvin to fahrenheit",
+    "secondary": [],
+    "volume": 12000,
+    "params": {
+      "category": "temperature",
+      "from": "k",
+      "to": "f",
+      "defaultValue": 293.15,
+      "chartValues": [
+        0,
+        233.15,
+        273.15,
+        293.15,
+        310.15,
+        373.15,
+        473.15,
+        573.15
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert Kelvin to Fahrenheit when scientific data needs to be read in everyday US units. 273.15 K is 32 °F, the freezing point of water, 293.15 K is a comfortable 68 °F, and 373.15 K is boiling at 212 °F. Enter Kelvin and the Fahrenheit value appears instantly.",
+      "howTo": [
+        "Enter the temperature in Kelvin.",
+        "Keep Fahrenheit as the target unit.",
+        "Read the result in degrees Fahrenheit."
+      ],
+      "faq": [
+        {
+          "q": "What is the Kelvin to Fahrenheit formula?",
+          "a": "°F = (K − 273.15) × 9/5 + 32."
+        },
+        {
+          "q": "What is room temperature in Kelvin?",
+          "a": "About 293.15 K, which is 68 °F."
+        },
+        {
+          "q": "Why is the Fahrenheit number bigger?",
+          "a": "A Fahrenheit degree is smaller than a kelvin, so the same temperature change spans more Fahrenheit degrees."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kg-to-grams",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "kg to grams",
+    "secondary": [
+      "how many grams in a kilogram"
+    ],
+    "volume": 45000,
+    "params": {
+      "category": "mass",
+      "from": "kg",
+      "to": "g",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert kilograms to grams for recipes, nutrition tracking, chemistry and parcel weights. A kilogram is exactly 1000 grams, so 5 kg is 5000 g. Enter kilograms with decimals for part of a kilogram and get the gram value with no rounding.",
+      "howTo": [
+        "Enter the mass in kilograms.",
+        "Keep grams as the target unit.",
+        "Read the result: moving the decimal point three places to the right gives the same answer."
+      ],
+      "faq": [
+        {
+          "q": "How many grams are in a kilogram?",
+          "a": "Exactly 1000. The prefix kilo means a thousand."
+        },
+        {
+          "q": "How many grams is 50 kg?",
+          "a": "50000 grams. Large amounts like this are usually left in kilograms."
+        },
+        {
+          "q": "Is weight the same as mass here?",
+          "a": "In everyday use, yes. Scales report mass in kilograms and grams, and this converter treats them the same way."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "kg-to-stone",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "kg to stone",
+    "secondary": [],
+    "volume": 74000,
+    "params": {
+      "category": "mass",
+      "from": "kg",
+      "to": "st",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert kilograms to stone for UK and Irish body weights. One kilogram is about 0.157473 stone, so 50 kg is 7.87365 stone. Enter kilograms and get stone as a decimal, then split it into stone and pounds with the tip in the FAQ.",
+      "howTo": [
+        "Enter your weight in kilograms.",
+        "Keep stone as the target unit.",
+        "Turn the decimal part into pounds by multiplying it by fourteen."
+      ],
+      "faq": [
+        {
+          "q": "How do I show the result in stone and pounds?",
+          "a": "Keep the whole number as stone, then multiply the decimal part by fourteen, because a stone holds fourteen pounds."
+        },
+        {
+          "q": "How many kg is one stone?",
+          "a": "A little over six kilograms. Use the stone to kg converter for the exact reverse figure."
+        },
+        {
+          "q": "Why do UK scales show stone?",
+          "a": "Many people in the UK and Ireland still describe their own weight in stone and pounds, so bathroom scales often offer it."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "km-to-meters",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "km to meters",
+    "secondary": [],
+    "volume": 18000,
+    "params": {
+      "category": "length",
+      "from": "km",
+      "to": "m",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert kilometers to meters for running splits, cycling routes, maps and engineering drawings. A kilometer is exactly 1000 meters, so 5 km is 5000 m. Enter kilometers with decimals for part of a kilometer and get meters instantly.",
+      "howTo": [
+        "Enter the distance in kilometers.",
+        "Keep meters as the target unit.",
+        "Shortcut: move the decimal point three places to the right."
+      ],
+      "faq": [
+        {
+          "q": "How many meters are in a kilometer?",
+          "a": "Exactly 1000."
+        },
+        {
+          "q": "How many meters is a 5 km run?",
+          "a": "5000 meters, a popular distance for weekend fun runs."
+        },
+        {
+          "q": "Why do maps use kilometers?",
+          "a": "Kilometers keep long distances to small numbers, while meters suit short distances such as building plots."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lbs-to-stone",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "lbs to stone",
+    "secondary": [],
+    "volume": 50000,
+    "params": {
+      "category": "mass",
+      "from": "lb",
+      "to": "st",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert pounds to stone for UK weight charts, slimming clubs and boxing weigh-ins. Fourteen pounds make a stone, so 50 lb is 3.57143 stone. Enter pounds and get stone as a decimal, then split it into stone and pounds if you need the traditional format.",
+      "howTo": [
+        "Enter the weight in pounds.",
+        "Keep stone as the target unit.",
+        "Multiply the decimal part of the answer by fourteen to get the leftover pounds."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert lbs to stone by hand?",
+          "a": "Divide the pounds by fourteen. The whole number is stone and the remainder is pounds."
+        },
+        {
+          "q": "How many stone is 50 lbs?",
+          "a": "3.57143 stone, or 3 stone 8 pounds."
+        },
+        {
+          "q": "Why do slimming groups track stone?",
+          "a": "Many UK and Irish weight-loss programs report progress in stone and pounds because members describe their weight that way."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "linkedin-character-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "linkedin character counter",
+    "secondary": [],
+    "volume": 3600,
+    "params": {
+      "focus": "characters",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 3000,
+      "context": "LinkedIn post"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Draft LinkedIn posts inside the 3,000-character limit. This counter tracks characters and words as you type and tells you how many characters remain, so you can shape a post that reads well in the feed. Paste your draft to check it before you publish or schedule it.",
+      "howTo": [
+        "Paste your LinkedIn post draft.",
+        "Check the characters left out of 3,000.",
+        "Make the opening line count, because the feed collapses longer posts behind \"see more\"."
+      ],
+      "faq": [
+        {
+          "q": "What is the LinkedIn post character limit?",
+          "a": "3,000 characters for a regular post, including spaces and line breaks."
+        },
+        {
+          "q": "Do line breaks count as characters?",
+          "a": "Yes. Each line break uses a character, so heavily spaced posts reach the limit sooner."
+        },
+        {
+          "q": "Are articles and comments limited the same way?",
+          "a": "No. Articles allow much longer text and comments have their own shorter limit. This counter is set for regular posts."
+        },
+        {
+          "q": "Should I use the whole limit?",
+          "a": "Rarely. Most effective posts are much shorter; use the counter to keep a long post tight rather than to fill the space."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "liters-to-ml",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "liters to ml",
+    "secondary": [],
+    "volume": 22000,
+    "params": {
+      "category": "volume",
+      "from": "l",
+      "to": "ml",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert liters to milliliters for medicine, cooking, lab work and bottle sizes. A liter is exactly 1000 milliliters, so 5 L is 5000 mL. Enter liters, including decimals for part of a liter, and get the milliliter value straight away.",
+      "howTo": [
+        "Enter the volume in liters.",
+        "Keep milliliters as the target unit.",
+        "Shortcut: move the decimal point three places to the right."
+      ],
+      "faq": [
+        {
+          "q": "How many mL are in a liter?",
+          "a": "Exactly 1000."
+        },
+        {
+          "q": "How many mL is 5 liters?",
+          "a": "5000 milliliters, about the volume of a large water jug."
+        },
+        {
+          "q": "Are mL and cc the same?",
+          "a": "Yes. A milliliter is one cubic centimeter, so medical cc measurements equal milliliters."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "meta-description-character-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "meta description character counter",
+    "secondary": [],
+    "volume": 2900,
+    "params": {
+      "focus": "characters",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 160,
+      "context": "meta description"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Write meta descriptions that show in full on Google. Search results cut descriptions by pixel width, which works out to roughly 160 characters on desktop. Paste your description to see its length and how far it is under or over a 160-character target before you publish the page.",
+      "howTo": [
+        "Paste the meta description for one page.",
+        "Check the figure against the 160-character target.",
+        "Put the main benefit and keyword early, so the important part survives if Google trims it."
+      ],
+      "faq": [
+        {
+          "q": "How long should a meta description be?",
+          "a": "Aim for about 160 characters or a little less. Longer descriptions are often cut off with an ellipsis."
+        },
+        {
+          "q": "Does Google always use my meta description?",
+          "a": "No. Google often rewrites the snippet from page text when it matches the search better, but a clear description still improves the odds it is shown."
+        },
+        {
+          "q": "Do meta descriptions affect rankings?",
+          "a": "Not directly. They affect whether people click, which is why they are worth writing carefully for each page."
+        },
+        {
+          "q": "Should every page have a unique description?",
+          "a": "Yes. Duplicate descriptions make pages look alike in search results and give searchers no reason to choose one."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "meters-to-cm",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "meters to cm",
+    "secondary": [],
+    "volume": 27000,
+    "params": {
+      "category": "length",
+      "from": "m",
+      "to": "cm",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert meters to centimeters for sewing, carpentry, height charts and small-scale plans. A meter is exactly 100 centimeters, so 5 m is 500 cm. Enter meters with decimals for part of a meter and get the centimeter value at once.",
+      "howTo": [
+        "Enter the length in meters.",
+        "Keep centimeters as the target unit.",
+        "Shortcut: move the decimal point two places to the right."
+      ],
+      "faq": [
+        {
+          "q": "How many centimeters are in a meter?",
+          "a": "Exactly 100."
+        },
+        {
+          "q": "How do I write a height given in meters in cm?",
+          "a": "Multiply by 100. Heights are often written in meters with two decimals, which become a whole number of centimeters."
+        },
+        {
+          "q": "When should I use millimeters instead?",
+          "a": "For precise work such as machining or tiling, millimeters avoid decimals. Switch the target unit if you need them."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "meters-to-feet",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "meters to feet",
+    "secondary": [
+      "how many feet in a meter"
+    ],
+    "volume": 187000,
+    "params": {
+      "category": "length",
+      "from": "m",
+      "to": "ft",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Change meters into feet when a spec sheet, sports distance or property listing uses metric units and you think in feet. One meter is about 3.28084 feet, so 10 m works out to 32.8084 ft. Type the meters and the feet appear as you type, with a quick-reference chart underneath.",
+      "howTo": [
+        "Enter the distance in meters.",
+        "Keep feet as the result, or switch to inches for short lengths.",
+        "Use the chart for rough sizes when you do not need a precise figure."
+      ],
+      "faq": [
+        {
+          "q": "How many feet are in a meter?",
+          "a": "About 3.28084 feet. The meter is slightly longer than a yard, which is why the result is a little over three feet."
+        },
+        {
+          "q": "How do I get feet and inches from meters?",
+          "a": "Convert to feet, keep the whole number as feet, then multiply the decimal part by twelve to get the remaining inches."
+        },
+        {
+          "q": "Is the conversion exact?",
+          "a": "The foot is defined exactly in meters, so the factor is precise; the figures shown are rounded to six significant digits for reading."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "meters-to-km",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "meters to km",
+    "secondary": [],
+    "volume": 14000,
+    "params": {
+      "category": "length",
+      "from": "m",
+      "to": "km",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert meters to kilometers for race distances, step counts, map scales and commute planning. A kilometer is 1000 meters, so 1000 m is 1 km and 50 m is 0.05 km. Enter meters and get kilometers instantly.",
+      "howTo": [
+        "Enter the distance in meters.",
+        "Keep kilometers as the target unit.",
+        "Shortcut: move the decimal point three places to the left."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert meters to kilometers?",
+          "a": "Divide by 1000."
+        },
+        {
+          "q": "How many km is 50 meters?",
+          "a": "0.05 kilometers, about half a short city block."
+        },
+        {
+          "q": "When should I use kilometers instead of meters?",
+          "a": "Once a distance passes a thousand meters, kilometers are easier to read and compare."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "miles-to-km",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "miles to km",
+    "secondary": [],
+    "volume": 135000,
+    "params": {
+      "category": "length",
+      "from": "mi",
+      "to": "km",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert miles to kilometers for running distances, road trips, car mileage and maps. A mile is about 1.60934 km, so a 5-mile run covers 8.04672 kilometers and 50 miles is 80.4672 km. Enter miles and read kilometers instantly, with a chart of common distances below.",
+      "howTo": [
+        "Enter the distance in miles.",
+        "Keep kilometers as the target unit, or switch to meters for short distances.",
+        "Use the chart to compare familiar race and trip distances."
+      ],
+      "faq": [
+        {
+          "q": "How many km are in a mile?",
+          "a": "About 1.60934 kilometers. For a quick mental estimate, add a bit more than half again to the miles."
+        },
+        {
+          "q": "Is a nautical mile the same?",
+          "a": "No. Ships and aircraft use the nautical mile, which is longer than the land mile this converter uses."
+        },
+        {
+          "q": "How do I convert mph to km/h?",
+          "a": "Speeds convert with the same factor, because the hour is the same in both. Multiply miles per hour by 1.60934 to get kilometers per hour."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ml-to-cups",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "ml to cups",
+    "secondary": [],
+    "volume": 40000,
+    "params": {
+      "category": "volume",
+      "from": "ml",
+      "to": "cup",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert milliliters to US cups when a metric recipe meets American measuring cups. One milliliter is about 0.00422675 cups, so 1000 mL is 4.22675 cups and 50 mL is 0.211338 cups. Enter milliliters and get the cup equivalent instantly.",
+      "howTo": [
+        "Enter the volume in milliliters.",
+        "Keep US cups as the target unit.",
+        "Round to the nearest quarter cup for everyday cooking."
+      ],
+      "faq": [
+        {
+          "q": "How many cups is 1000 mL?",
+          "a": "About 4.22675 US cups, or a little over four cups."
+        },
+        {
+          "q": "What about small amounts like 50 mL?",
+          "a": "50 mL is about 0.211338 cups, so tablespoons are easier to measure at that size."
+        },
+        {
+          "q": "Does this use US or metric cups?",
+          "a": "US customary cups. Metric cups are slightly larger, so the cup count would be a little lower with them."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ml-to-liters",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "ml to liters",
+    "secondary": [],
+    "volume": 22000,
+    "params": {
+      "category": "volume",
+      "from": "ml",
+      "to": "l",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert milliliters to liters for drink sizes, recipes, engine oil and water intake. There are 1000 mL in a liter, so 1000 mL is 1 L and 50 mL is 0.05 L. Enter milliliters and the liter value appears as you type.",
+      "howTo": [
+        "Enter the volume in milliliters.",
+        "Keep liters as the target unit.",
+        "Shortcut: move the decimal point three places to the left."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert mL to liters?",
+          "a": "Divide by 1000."
+        },
+        {
+          "q": "How many liters is 50 mL?",
+          "a": "0.05 liters, a small splash."
+        },
+        {
+          "q": "Why do labels show mL?",
+          "a": "Most countries label drinks and medicine in milliliters, which avoids decimals for small volumes."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "motorcycle-loan-calculator",
+    "cluster": "finance",
+    "engine": "loan",
+    "keyword": "motorcycle loan calculator",
+    "secondary": [
+      "motorcycle payment calculator"
+    ],
+    "volume": 32100,
+    "params": {
+      "loanLabel": "Motorcycle loan",
+      "defaultAmount": 12000,
+      "maxAmount": 60000,
+      "defaultRate": 9.5,
+      "defaultTermMonths": 48,
+      "termOptions": [
+        24,
+        36,
+        48,
+        60,
+        72
+      ],
+      "showDownPayment": true
+    },
+    "editorial": {
+      "intro": "See what a new or used bike will cost each month. Enter the price, down payment, APR and term to get the payment and total interest. At the default $12,000 motorcycle with a down payment, 9.5% APR and 48 months, the payment is $271.33 and interest totals $2,223.83.",
+      "howTo": [
+        "Enter the bike's price and your down payment, including any trade-in value.",
+        "Enter the APR from the dealer, bank or credit union.",
+        "Try different terms to see how the payment and total interest change."
+      ],
+      "faq": [
+        {
+          "q": "Are motorcycle loan rates higher than car loans?",
+          "a": "Often, because bikes are treated as recreational purchases. A credit union pre-approval gives you a rate to compare with dealer financing."
+        },
+        {
+          "q": "Is a 36-month loan worth it?",
+          "a": "It raises the payment to $345.96 in the example but saves $569.42 in interest compared with 48 months."
+        },
+        {
+          "q": "What else should I budget for?",
+          "a": "Gear, insurance, registration and maintenance are not in the payment. Insurance on sport bikes can be expensive, so get a quote before you buy."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ounces-to-grams",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "ounces to grams",
+    "secondary": [
+      "how many grams in an ounce"
+    ],
+    "volume": 150000,
+    "params": {
+      "category": "mass",
+      "from": "oz",
+      "to": "g",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert ounces to grams for baking, nutrition labels, postage and jewelry scales. One ounce is about 28.3495 grams, so 10 oz comes to 283.495 g. Metric recipes and kitchen scales work in grams, and this converter gives you the exact gram weight for any number of ounces.",
+      "howTo": [
+        "Enter the weight in ounces.",
+        "Keep grams as the target unit, or choose kilograms for heavy items.",
+        "Round the result to the precision your scale shows, usually a whole gram."
+      ],
+      "faq": [
+        {
+          "q": "How many grams are in an ounce?",
+          "a": "One avoirdupois ounce is about 28.3495 grams. Kitchen and postal ounces both use this value."
+        },
+        {
+          "q": "Can I use this for fluid ounces?",
+          "a": "Only for water-like liquids. Fluid ounces are a volume, so a fluid ounce of oil or honey weighs a different number of grams."
+        },
+        {
+          "q": "What about troy ounces for gold?",
+          "a": "A troy ounce is heavier than a regular ounce. Precious-metal prices use troy ounces, so do not use this converter for bullion weights."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "ounces-to-pounds",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "ounces to pounds",
+    "secondary": [],
+    "volume": 60000,
+    "params": {
+      "category": "mass",
+      "from": "oz",
+      "to": "lb",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert ounces to pounds when a recipe, package or shipping quote lists ounces. A pound holds sixteen ounces, so 10 oz is 0.625 lb and 50 oz is 3.125 lb. Enter ounces and see the pound value straight away.",
+      "howTo": [
+        "Enter the weight in ounces.",
+        "Keep pounds as the target unit.",
+        "For pounds and ounces, take the whole pounds and multiply the decimal part by sixteen."
+      ],
+      "faq": [
+        {
+          "q": "How do I convert ounces to pounds?",
+          "a": "Divide by sixteen, or multiply by 0.0625, which is the same thing."
+        },
+        {
+          "q": "How many pounds is 50 ounces?",
+          "a": "3.125 pounds, which is 3 pounds 2 ounces."
+        },
+        {
+          "q": "Does this work for fluid ounces?",
+          "a": "No. Fluid ounces measure volume. Convert them to a weight only if you know what the liquid is."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "pounds-to-grams",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "pounds to grams",
+    "secondary": [],
+    "volume": 33000,
+    "params": {
+      "category": "mass",
+      "from": "lb",
+      "to": "g",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert pounds to grams for baking, meal prep, butcher weights and shipping labels. One pound is about 453.592 grams, so 5 lb is 2267.96 g and 10 lb is 4535.92 g. Enter pounds and read the gram weight instantly.",
+      "howTo": [
+        "Enter the weight in pounds.",
+        "Keep grams as the target unit, or choose kilograms for larger amounts.",
+        "Round to the nearest gram for kitchen scales."
+      ],
+      "faq": [
+        {
+          "q": "How many grams are in a pound?",
+          "a": "About 453.592 grams."
+        },
+        {
+          "q": "How many grams is 5 pounds?",
+          "a": "About 2267.96 grams, a little over two kilograms."
+        },
+        {
+          "q": "Why do bakers prefer grams?",
+          "a": "Grams are smaller units, so they measure flour, sugar and butter more precisely than pounds and ounces."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "rv-loan-calculator",
+    "cluster": "finance",
+    "engine": "loan",
+    "keyword": "rv loan calculator",
+    "secondary": [
+      "rv payment calculator",
+      "camper loan calculator"
+    ],
+    "volume": 39600,
+    "params": {
+      "loanLabel": "RV loan",
+      "defaultAmount": 80000,
+      "maxAmount": 500000,
+      "defaultRate": 8.2,
+      "defaultTermMonths": 180,
+      "termOptions": [
+        60,
+        120,
+        180,
+        240
+      ],
+      "showDownPayment": true
+    },
+    "editorial": {
+      "intro": "Work out the monthly payment on a motorhome, travel trailer or camper before you visit the dealer. RV loans often run longer than car loans, so the calculator shows both the payment and the interest a long term adds. The default $80,000 RV at 8.2% over 180 months costs $696.41 a month.",
+      "howTo": [
+        "Enter the RV's price and your down payment in separate fields.",
+        "Add the APR from the dealer or your bank.",
+        "Compare terms: longer terms lower the payment but add interest over the life of the loan."
+      ],
+      "faq": [
+        {
+          "q": "How long can an RV loan be?",
+          "a": "Many lenders offer long terms on newer RVs, which is why this calculator includes options up to 240 months. Shorter terms usually come with lower rates."
+        },
+        {
+          "q": "How much does a shorter term save?",
+          "a": "In the example, a 10-year term raises the payment to $881.19 but saves $19,611.15 in interest."
+        },
+        {
+          "q": "Does the payment include insurance or campsite costs?",
+          "a": "No. Budget separately for insurance, storage, maintenance and registration, which can add a lot to the cost of owning an RV."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sms-character-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "sms character counter",
+    "secondary": [],
+    "volume": 1900,
+    "params": {
+      "focus": "characters",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 160,
+      "context": "SMS message"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Check whether a text message fits in a single SMS. A standard SMS holds 160 characters when it uses plain letters and numbers; longer messages are split into several parts that carriers bill and deliver separately. Paste your message to see its length against the 160 limit.",
+      "howTo": [
+        "Paste or type the text message.",
+        "Compare the count with the 160-character limit.",
+        "Remove emojis and special symbols if you need to stay in one message; they switch the encoding and lower the limit."
+      ],
+      "faq": [
+        {
+          "q": "How many characters fit in one SMS?",
+          "a": "160 characters with the standard character set, which covers basic Latin letters, digits and common punctuation."
+        },
+        {
+          "q": "Why does one emoji make my message longer?",
+          "a": "Emojis and many accented characters force a different encoding that fits fewer characters per message, so a short text can turn into two parts."
+        },
+        {
+          "q": "What happens to a message over the limit?",
+          "a": "It is sent as several linked parts that the phone joins back together. Each part may count as a separate message for billing and marketing platforms."
+        },
+        {
+          "q": "Does this apply to iMessage or WhatsApp?",
+          "a": "No. App messages are not limited this way; the limit matters for carrier SMS and SMS marketing tools."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "stone-to-kg",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "stone to kg",
+    "secondary": [],
+    "volume": 60000,
+    "params": {
+      "category": "mass",
+      "from": "st",
+      "to": "kg",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert stone to kilograms for medical forms, gym apps and travel. One stone is about 6.35029 kg, so 10 stone is 63.5029 kg and 5 stone is 31.7515 kg. Enter stone with decimals for part of a stone and read kilograms instantly.",
+      "howTo": [
+        "Enter the weight in stone.",
+        "Keep kilograms as the target unit.",
+        "If you know stone and pounds, convert the pounds separately and add them."
+      ],
+      "faq": [
+        {
+          "q": "How many kilograms is a stone?",
+          "a": "About 6.35029 kilograms."
+        },
+        {
+          "q": "Why would a doctor ask for kilograms?",
+          "a": "Medicine doses and clinical charts use metric units, so a weight given in stone is usually converted to kilograms."
+        },
+        {
+          "q": "Does a decimal stone mean stone and pounds?",
+          "a": "No. The decimal is a fraction of a stone; half a stone is 7 pounds, not 5."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "stone-to-lbs",
+    "cluster": "converters",
+    "engine": "units",
+    "keyword": "stone to lbs",
+    "secondary": [],
+    "volume": 90000,
+    "params": {
+      "category": "mass",
+      "from": "st",
+      "to": "lb",
+      "defaultValue": 10,
+      "chartValues": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        1000
+      ]
+    },
+    "primaryOutput": "summary",
+    "editorial": {
+      "intro": "Convert stone to pounds when a UK or Irish weight is given in stone and you need it in pounds. A stone is 14 pounds, so 10 stone is 140 lb and 5 stone is 70 lb. Enter the stone value and the pound total appears at once.",
+      "howTo": [
+        "Enter your weight in stone, with decimals for part of a stone.",
+        "Keep pounds as the target unit.",
+        "For a weight like 9 st 4 lb, convert the stone and add the extra pounds."
+      ],
+      "faq": [
+        {
+          "q": "How many pounds is a stone?",
+          "a": "Exactly 14 pounds. The stone is still widely used for body weight in the UK and Ireland."
+        },
+        {
+          "q": "Is a decimal stone the same as stone and pounds?",
+          "a": "No. Half a stone is 7 pounds, so ten and a half stone means 10 stone 7 pounds, not 10 stone 5 pounds."
+        },
+        {
+          "q": "Where is the stone used?",
+          "a": "Mainly for people's weight in the UK and Ireland. Shops, food labels and doctors there use kilograms for most other things."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "youtube-title-character-counter",
+    "cluster": "text",
+    "engine": "text",
+    "keyword": "youtube title character counter",
+    "secondary": [],
+    "volume": 2400,
+    "params": {
+      "focus": "characters",
+      "wordsPerMinute": 238,
+      "sample": "Programmatic SEO works when every page answers a real question. A calculator page should calculate, a converter should convert, and the words around the tool should explain the result.\n\nThin pages fail because they repeat the same template with a different keyword. Useful pages win because the tool itself is the content.",
+      "limit": 100,
+      "context": "YouTube title"
+    },
+    "primaryOutput": "limitStatus",
+    "editorial": {
+      "intro": "Keep YouTube titles within the 100-character limit and make sure the important words show. Search results and suggested videos often show only the start of a long title, so this counter helps you front-load the keyword and the hook. Paste a title to see characters used and how many remain.",
+      "howTo": [
+        "Paste your video title.",
+        "Check the count against YouTube's 100-character maximum.",
+        "Move the key phrase to the beginning so it survives truncation on phones."
+      ],
+      "faq": [
+        {
+          "q": "What is the YouTube title character limit?",
+          "a": "100 characters, including spaces."
+        },
+        {
+          "q": "How much of a title is visible?",
+          "a": "Less than the full limit on most screens. Mobile and suggested-video layouts show only the opening, so treat the first few words as the real title."
+        },
+        {
+          "q": "Do emojis or capital letters help?",
+          "a": "Used sparingly they can stand out, but emojis can use more than one character each and all-caps titles can look like clickbait."
+        },
+        {
+          "q": "Can I change a title after publishing?",
+          "a": "Yes, and many creators test titles. Check the new title's length here before you swap it in."
+        }
+      ]
+    }
+  }
+]
