@@ -131,6 +131,11 @@ function textContent(spec: PageSpec): Content {
   };
 }
 
+// Unit symbols read badly in sentences ("enter the height in in"), so spell out the common ones.
+const UNIT_WORDS: Record<string, string> = {
+  in: "inches", ft: "feet", mi: "miles", km: "kilometers", cm: "centimeters", kg: "kilograms", lb: "pounds", W: "watts",
+};
+
 const listJoin = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 function formulaContent(spec: PageSpec): Content {
@@ -147,7 +152,7 @@ function formulaContent(spec: PageSpec): Content {
     h1: titleCase(spec.keyword),
     intro: `Work out ${tool.subject} in seconds. Enter the ${listJoin(inputNames)} and this ${prose(spec.keyword)} shows the ${listJoin(outputNames)}, updating as you type. ${answer(first)}`,
     howTo: [
-      ...p.inputs.map((i) => (i.options ? `Choose the ${prose(i.label)}.` : `Enter the ${prose(i.label)}${i.unit ? ` in ${i.unit}` : ""}.`)),
+      ...p.inputs.map((i) => (i.options ? `Choose the ${prose(i.label)}.` : `Enter the ${prose(i.label)}${i.unit ? ` in ${UNIT_WORDS[i.unit] ?? i.unit}` : ""}.`)),
       `Read the ${outputNames[0]}${outputNames.length > 1 ? `, with the ${listJoin(outputNames.slice(1))} beside it` : ""}.`,
     ],
     examples: tool.examples.map((x) => ({ title: x.title, detail: answer(runWith(x.values)) })),

@@ -324,4 +324,200 @@ export const MATH_FORMULAS: FormulaTool[] = [
     },
     checks: [{ values: { distance: 300, mpg: 25, price: 3.5 }, expect: { gallons: 12, cost: 42, perMile: 0.14 } }],
   },
+  {
+    slug: "speed-calculator",
+    cluster: "math",
+    keyword: "speed calculator",
+    volume: 74000,
+    secondary: ["speed distance time calculator", "average speed calculator"],
+    params: {
+      inputs: [
+        { key: "distance", label: "Distance", unit: "mi", default: 120, min: 0, step: 1 },
+        { key: "hours", label: "Hours", default: 2, min: 0, step: 1 },
+        { key: "minutes", label: "Minutes", default: 0, min: 0, max: 59, step: 1 },
+      ],
+      outputs: [
+        { key: "mph", label: "Average speed", unit: "mph", expr: "distance / (hours + minutes / 60)", decimals: 2 },
+        { key: "kmh", label: "Average speed (km/h)", unit: "km/h", expr: "mph * 1.609344", decimals: 2 },
+      ],
+      summary: "{distance} miles in {hours} h {minutes} min is an average of {mph} mph",
+      formula: "Speed = distance ÷ time, with time in hours (minutes ÷ 60)",
+    },
+    formula: {
+      subject: "average speed from a distance and a time",
+      examples: [
+        { title: "A 270-mile drive in 4 h 30 min", values: { distance: 270, hours: 4, minutes: 30 } },
+        { title: "A 13.1-mile half marathon in 1 h 55 min", values: { distance: 13.1, hours: 1, minutes: 55 } },
+        { title: "A 25-mile bike ride in 1 h 20 min", values: { distance: 25, hours: 1, minutes: 20 } },
+      ],
+    },
+    editorial: {
+      intro: "Work out your average speed for a drive, run, ride or flight. Enter the distance and how long it took, in hours and minutes, and get the average speed in miles per hour and kilometers per hour.",
+      faq: [
+        { q: "Is average speed the same as my top speed?", a: "No. Average speed is total distance divided by total time, so stops, traffic and slow stretches all pull it down even if you sometimes went much faster." },
+        { q: "How do I find the time from speed and distance?", a: "Divide the distance by the speed. A 150-mile trip at an average of 50 mph takes 3 hours." },
+        { q: "Why must minutes be converted?", a: "Speed in mph needs time in hours. Thirty minutes is 0.5 hours, so the calculator divides minutes by 60 before adding them to the hours." },
+      ],
+    },
+    checks: [{ values: { distance: 120, hours: 2, minutes: 0 }, expect: { mph: 60, kmh: 96.56 } }],
+  },
+  {
+    slug: "unit-price-calculator",
+    cluster: "math",
+    keyword: "unit price calculator",
+    volume: 33000,
+    secondary: ["price per unit calculator", "price comparison calculator"],
+    params: {
+      inputs: [
+        { key: "priceA", label: "Item A price", format: "currency", default: 4.99, min: 0, step: 0.1 },
+        { key: "sizeA", label: "Item A size (oz, g, count…)", default: 16, min: 0.01, step: 1 },
+        { key: "priceB", label: "Item B price", format: "currency", default: 7.49, min: 0, step: 0.1 },
+        { key: "sizeB", label: "Item B size (same unit)", default: 28, min: 0.01, step: 1 },
+      ],
+      outputs: [
+        { key: "unitA", label: "Item A per unit", format: "currency", expr: "priceA / sizeA", decimals: 4 },
+        { key: "unitB", label: "Item B per unit", format: "currency", expr: "priceB / sizeB", decimals: 4 },
+        { key: "diff", label: "Item A vs item B per unit (+ = A pricier)", unit: "%", expr: "(unitA - unitB) / unitB * 100", decimals: 1 },
+      ],
+      summary: "Item A costs {unitA} per unit and item B costs {unitB}",
+      verdict: { of: "diff", bands: [{ below: -0.05, text: "item A is the better deal" }, { below: 0.05, text: "about the same value" }, { text: "item B is the better deal" }] },
+      formula: "Unit price = price ÷ size; compare the two unit prices",
+    },
+    formula: {
+      subject: "which of two package sizes is better value",
+      examples: [
+        { title: "Cereal: $3.99 for 12 oz vs $5.49 for 18 oz", values: { priceA: 3.99, sizeA: 12, priceB: 5.49, sizeB: 18 } },
+        { title: "Coffee pods: $8.99 for 12 vs $27.99 for 40", values: { priceA: 8.99, sizeA: 12, priceB: 27.99, sizeB: 40 } },
+        { title: "Detergent: $11.99 for 64 loads vs $19.99 for 100 loads", values: { priceA: 11.99, sizeA: 64, priceB: 19.99, sizeB: 100 } },
+      ],
+    },
+    editorial: {
+      intro: "Find out which package is actually cheaper. Enter the price and size of two items, in the same unit, and the calculator shows the price per unit of each and which one is the better deal, so a bigger box or a sale tag cannot fool you.",
+      faq: [
+        { q: "Is the bigger package always cheaper per unit?", a: "No. Stores sometimes price large packs higher per unit, and a sale on the small size can flip the result. That is exactly what this comparison catches." },
+        { q: "What unit should I use for size?", a: "Any unit, as long as both items use the same one: ounces, grams, sheets, loads or count. Convert first if one label is in ounces and the other in grams." },
+        { q: "Does cheaper per unit always mean better value?", a: "Only if you will use it all. A bulk pack that spoils or expires before you finish it can cost more in the end." },
+      ],
+    },
+    checks: [{ values: { priceA: 5, sizeA: 10, priceB: 8, sizeB: 20 }, expect: { unitA: 0.5, unitB: 0.4, diff: 25, verdict: "item B is the better deal" } }],
+  },
+  {
+    slug: "grade-calculator",
+    cluster: "math",
+    keyword: "grade calculator",
+    volume: 450000,
+    secondary: ["grade percentage calculator", "test score calculator"],
+    params: {
+      inputs: [
+        { key: "earned", label: "Points earned", default: 42, min: 0, step: 1 },
+        { key: "possible", label: "Points possible", default: 50, min: 1, step: 1 },
+      ],
+      outputs: [
+        { key: "percent", label: "Grade", unit: "%", expr: "earned / possible * 100", decimals: 1 },
+        { key: "missed", label: "Points missed", expr: "possible - earned" },
+      ],
+      summary: "{earned} out of {possible} is {percent}%",
+      verdict: { of: "percent", bands: [{ below: 60, text: "F" }, { below: 70, text: "D" }, { below: 80, text: "C" }, { below: 90, text: "B" }, { text: "A" }] },
+      formula: "Grade % = points earned ÷ points possible × 100; letter grade on a 90/80/70/60 scale",
+    },
+    formula: {
+      subject: "a percentage and letter grade from your score",
+      examples: [
+        { title: "18 out of 20 on a quiz", values: { earned: 18, possible: 20 } },
+        { title: "71 out of 95 on a midterm", values: { earned: 71, possible: 95 } },
+        { title: "112 out of 150 on a final", values: { earned: 112, possible: 150 } },
+      ],
+    },
+    editorial: {
+      intro: "Turn a test or assignment score into a percentage and letter grade. Enter the points you earned and the points possible to see your grade, the letter it maps to on the common US scale, and how many points you missed.",
+      faq: [
+        { q: "What grading scale does this use?", a: "The common US scale: 90% and above is an A, 80–89% a B, 70–79% a C, 60–69% a D and below 60% an F. Many schools add plus and minus grades or use different cut-offs, so check your syllabus." },
+        { q: "How do I work out a weighted course grade?", a: "Multiply each category's percentage by its weight, then add them up. A test average of 85% worth 60% and homework of 95% worth 40% gives 85 × 0.6 + 95 × 0.4 = 89%." },
+        { q: "Can I get over 100%?", a: "Yes, if extra credit pushes points earned above points possible. The letter grade still shows an A." },
+      ],
+    },
+    checks: [
+      { values: { earned: 42, possible: 50 }, expect: { percent: 84, missed: 8, verdict: "B" } },
+      { values: { earned: 59, possible: 100 }, expect: { verdict: "F" } },
+    ],
+  },
+  {
+    slug: "square-footage-calculator",
+    cluster: "math",
+    keyword: "square footage calculator",
+    volume: 165000,
+    secondary: ["sq ft calculator", "square feet calculator"],
+    params: {
+      inputs: [
+        { key: "length", label: "Length", unit: "ft", default: 12, min: 0, step: 0.5 },
+        { key: "width", label: "Width", unit: "ft", default: 15, min: 0, step: 0.5 },
+        { key: "price", label: "Price per sq ft (optional)", format: "currency", default: 4.5, min: 0, step: 0.25 },
+      ],
+      outputs: [
+        { key: "sqft", label: "Area", unit: "sq ft", expr: "length * width", decimals: 2 },
+        { key: "sqm", label: "Area (square meters)", unit: "m²", expr: "sqft * 0.09290304", decimals: 2 },
+        { key: "sqyd", label: "Area (square yards)", unit: "sq yd", expr: "sqft / 9", decimals: 2 },
+        { key: "cost", label: "Material cost", format: "currency", expr: "sqft * price", decimals: 2 },
+      ],
+      summary: "A {length} by {width} ft space is {sqft} sq ft, costing {cost} at {price} per sq ft",
+      formula: "Area = length × width; 1 sq ft = 0.09290304 m²; 9 sq ft = 1 sq yd",
+    },
+    formula: {
+      subject: "the area of a room or floor in square feet",
+      examples: [
+        { title: "A 10 × 12 ft bedroom", values: { length: 10, width: 12, price: 3 } },
+        { title: "A 14.5 × 18 ft living room in laminate", values: { length: 14.5, width: 18, price: 2.25 } },
+        { title: "A 20 × 22 ft garage floor coating", values: { length: 20, width: 22, price: 6 } },
+      ],
+    },
+    editorial: {
+      intro: "Measure a room, deck or lot in square feet and price the materials. Enter the length and width in feet and an optional price per square foot to get the area in square feet, square meters and square yards, and the total cost.",
+      faq: [
+        { q: "How do I measure an L-shaped room?", a: "Split it into rectangles, work out each one separately and add the areas together." },
+        { q: "How much extra flooring should I buy?", a: "Installers commonly add about 10% for cuts and waste, more for diagonal layouts or patterned tiles." },
+        { q: "How do I convert inches to feet first?", a: "Divide inches by 12. A wall of 12 ft 6 in is 12.5 ft." },
+      ],
+    },
+    checks: [{ values: { length: 12, width: 15, price: 4.5 }, expect: { sqft: 180, sqm: 16.72, sqyd: 20, cost: 810 } }],
+  },
+  {
+    slug: "electricity-cost-calculator",
+    cluster: "math",
+    keyword: "electricity cost calculator",
+    volume: 49500,
+    secondary: ["power consumption calculator", "kwh cost calculator"],
+    primaryOutput: "monthly",
+    params: {
+      inputs: [
+        { key: "watts", label: "Power use", unit: "W", default: 1000, min: 0, step: 10 },
+        { key: "hours", label: "Hours per day", default: 3, min: 0, max: 24, step: 0.5 },
+        { key: "rate", label: "Price per kWh", format: "currency", default: 0.17, min: 0, step: 0.01 },
+      ],
+      outputs: [
+        { key: "kwh", label: "Energy per day", unit: "kWh", expr: "watts * hours / 1000", decimals: 3 },
+        { key: "daily", label: "Cost per day", format: "currency", expr: "kwh * rate", decimals: 2 },
+        { key: "monthly", label: "Cost per month (30 days)", format: "currency", expr: "kwh * rate * 30", decimals: 2 },
+        { key: "yearly", label: "Cost per year", format: "currency", expr: "kwh * rate * 365", decimals: 2 },
+      ],
+      summary: "Running {watts} W for {hours} hours a day uses {kwh} kWh, about {monthly} a month",
+      formula: "kWh per day = watts × hours ÷ 1,000; cost = kWh × price per kWh",
+    },
+    formula: {
+      subject: "what an appliance costs to run",
+      examples: [
+        { title: "A 1,500 W space heater, 6 hours a day at $0.16", values: { watts: 1500, hours: 6, rate: 0.16 } },
+        { title: "A 300 W gaming PC, 4 hours a day at $0.20", values: { watts: 300, hours: 4, rate: 0.2 } },
+        { title: "A 10 W LED bulb, 8 hours a day at $0.15", values: { watts: 10, hours: 8, rate: 0.15 } },
+      ],
+    },
+    editorial: {
+      intro: "Find out what an appliance costs to run per day, month and year. Enter its power in watts, the hours you use it each day and your electricity price per kilowatt-hour from your bill.",
+      faq: [
+        { q: "Where do I find an appliance's wattage?", a: "On the label or plate on the back or bottom, or in the manual. If it lists amps instead, multiply amps by your voltage (120 V in the US) to get watts." },
+        { q: "Where do I find my price per kWh?", a: "On your electricity bill. Divide the total charge by the kWh used to include delivery fees in an all-in rate." },
+        { q: "Why does my fridge use less than its rating?", a: "Fridges, heaters and air conditioners cycle on and off, so they draw their full wattage only part of the time. Estimate the hours they actually run." },
+      ],
+    },
+    checks: [{ values: { watts: 1000, hours: 3, rate: 0.15 }, expect: { kwh: 3, daily: 0.45, monthly: 13.5, yearly: 164.25 } }],
+  },
 ];

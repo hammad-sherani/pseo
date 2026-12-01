@@ -21,6 +21,10 @@ export function formatNumber(value: number, format: NumberFormat = "number", uni
 
 export const ACRONYMS = new Set(["rv", "sba", "sms", "mpg", "apr", "seo", "usd", "bmi", "pdf"]);
 
-/** A phrase in running text: lower case, but acronyms stay upright ("bmi calculator" → "BMI calculator"). */
+/**
+ * A phrase in running text: lower case, but acronyms stay upright ("bmi calculator" → "BMI calculator")
+ * and mixed-case units such as "kWh" are left as written.
+ */
 export const prose = (s: string) =>
-  s.replace(/\b\w+\b/g, (w) => (ACRONYMS.has(w.toLowerCase()) || (w.length > 1 && /^[A-Z]+$/.test(w)) ? w.toUpperCase() : w.toLowerCase()));
+  s.replace(/\b\w+\b/g, (w) =>
+    /[a-z][A-Z]/.test(w) ? w : ACRONYMS.has(w.toLowerCase()) || (w.length > 1 && /^[A-Z]+$/.test(w)) ? w.toUpperCase() : w.toLowerCase());

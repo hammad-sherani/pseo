@@ -144,4 +144,132 @@ export const HEALTH_FORMULAS: FormulaTool[] = [
       { values: { sex: -161, age: 25, weight: 60, height: 165, activity: 1.2 }, expect: { bmr: 1345, maintain: 1614 } },
     ],
   },
+  {
+    slug: "body-fat-calculator",
+    cluster: "health",
+    keyword: "body fat calculator",
+    volume: 450000,
+    secondary: ["body fat percentage calculator", "navy body fat calculator"],
+    params: {
+      inputs: [
+        { key: "sex", label: "Sex", default: 1, options: [{ value: 1, label: "Male" }, { value: 2, label: "Female" }] },
+        { key: "height", label: "Height", unit: "in", default: 70, min: 48, max: 90, step: 0.5 },
+        { key: "neck", label: "Neck", unit: "in", default: 15, min: 8, max: 30, step: 0.25 },
+        { key: "waist", label: "Waist (at the navel)", unit: "in", default: 34, min: 18, max: 80, step: 0.25 },
+        { key: "hip", label: "Hips (women only)", unit: "in", default: 38, min: 20, max: 80, step: 0.25 },
+        { key: "weight", label: "Weight", unit: "lb", default: 180, min: 60, max: 600, step: 1 },
+      ],
+      outputs: [
+        {
+          key: "bodyFat", label: "Body fat", unit: "%", decimals: 1,
+          expr: "if(sex == 1, 86.010 * log10(waist - neck) - 70.041 * log10(height) + 36.76, 163.205 * log10(waist + hip - neck) - 97.684 * log10(height) - 78.387)",
+        },
+        { key: "fatMass", label: "Fat mass", unit: "lb", expr: "weight * bodyFat / 100", decimals: 1 },
+        { key: "leanMass", label: "Lean mass", unit: "lb", expr: "weight - fatMass", decimals: 1 },
+      ],
+      summary: "Your estimated body fat is {bodyFat}%: {fatMass} lb of fat and {leanMass} lb of lean mass",
+      formula: "US Navy method (inches). Men: 86.010 × log10(waist − neck) − 70.041 × log10(height) + 36.76. Women: 163.205 × log10(waist + hips − neck) − 97.684 × log10(height) − 78.387",
+    },
+    formula: {
+      subject: "your body fat percentage with a tape measure",
+      examples: [
+        { title: "A man, 5 ft 9 in, neck 16 in, waist 36 in, 195 lb", values: { sex: 1, height: 69, neck: 16, waist: 36, weight: 195 } },
+        { title: "A woman, 5 ft 5 in, neck 13 in, waist 30 in, hips 37 in, 145 lb", values: { sex: 2, height: 65, neck: 13, waist: 30, hip: 37, weight: 145 } },
+        { title: "A man, 6 ft 1 in, neck 15.5 in, waist 32 in, 175 lb", values: { sex: 1, height: 73, neck: 15.5, waist: 32, weight: 175 } },
+      ],
+    },
+    editorial: {
+      intro: "Estimate your body fat percentage with nothing more than a tape measure. Enter your height and your neck and waist measurements (plus hips for women) and get your body fat, fat mass and lean mass using the US Navy circumference method.",
+      faq: [
+        { q: "How accurate is the Navy method?", a: "For most people it lands within a few percentage points of lab methods such as DEXA scans. Measure the same way each time and it is good for tracking change." },
+        { q: "How should I measure?", a: "Measure the neck just below the larynx and the waist at the navel for men or at the narrowest point for women, and the hips at their widest. Keep the tape level and snug, not tight." },
+        { q: "What is a healthy body fat percentage?", a: "Ranges vary by age and source. The American Council on Exercise lists about 18–24% as average for men and 25–31% for women, with lower figures for athletes." },
+      ],
+    },
+    checks: [
+      { values: { sex: 1, height: 70, neck: 15, waist: 34, hip: 38, weight: 180 }, expect: { bodyFat: 17.5, fatMass: 31.5, leanMass: 148.5 } },
+      { values: { sex: 2, height: 65, neck: 13, waist: 30, hip: 37, weight: 145 }, expect: { bodyFat: 27.3 } },
+    ],
+  },
+  {
+    slug: "ideal-weight-calculator",
+    cluster: "health",
+    keyword: "ideal weight calculator",
+    volume: 135000,
+    secondary: ["ideal body weight calculator", "healthy weight for my height"],
+    params: {
+      inputs: [
+        { key: "sex", label: "Sex", default: 1, options: [{ value: 1, label: "Male" }, { value: 2, label: "Female" }] },
+        { key: "feet", label: "Height (feet)", unit: "ft", default: 5, min: 5, max: 7, step: 1 },
+        { key: "inches", label: "Height (inches)", unit: "in", default: 10, min: 0, max: 11, step: 1 },
+      ],
+      outputs: [
+        { key: "idealKg", label: "Ideal weight (Devine)", unit: "kg", expr: "if(sex == 1, 50, 45.5) + 2.3 * (feet * 12 + inches - 60)", decimals: 1 },
+        { key: "idealLb", label: "Ideal weight (Devine)", unit: "lb", expr: "idealKg * 2.20462", decimals: 1 },
+        { key: "low", label: "Healthy BMI range from", unit: "lb", expr: "18.5 * (feet * 12 + inches) ^ 2 / 703", decimals: 0 },
+        { key: "high", label: "Healthy BMI range up to", unit: "lb", expr: "24.9 * (feet * 12 + inches) ^ 2 / 703", decimals: 0 },
+      ],
+      summary: "At {feet} ft {inches} in, the Devine formula gives an ideal weight of {idealLb} lb; a healthy BMI range is {low}–{high} lb",
+      formula: "Devine: men 50 kg, women 45.5 kg, plus 2.3 kg for every inch over 5 ft. Healthy range: BMI 18.5–24.9",
+    },
+    formula: {
+      subject: "an ideal body weight for your height",
+      examples: [
+        { title: "A man, 6 ft 0 in", values: { sex: 1, feet: 6, inches: 0 } },
+        { title: "A woman, 5 ft 4 in", values: { sex: 2, feet: 5, inches: 4 } },
+        { title: "A woman, 5 ft 8 in", values: { sex: 2, feet: 5, inches: 8 } },
+      ],
+    },
+    editorial: {
+      intro: "See a reference weight for your height and sex, alongside the full healthy weight range. Enter your height in feet and inches to get the Devine formula's ideal weight in kilograms and pounds and the weight range that keeps your BMI between 18.5 and 24.9.",
+      faq: [
+        { q: "What is the Devine formula?", a: "A formula from the 1970s, written to estimate drug doses, that is still the most widely quoted ideal-weight equation. It does not consider frame size or muscle, so treat it as a reference point, not a target." },
+        { q: "Why show a range as well?", a: "Healthy weight is a range, not a single number. The BMI range shows every weight for your height that falls in the standard healthy category." },
+        { q: "Does it work under 5 feet?", a: "The Devine formula was designed for people 5 ft and taller, so this calculator starts at 5 ft. Use the BMI range for shorter heights." },
+      ],
+    },
+    checks: [
+      { values: { sex: 1, feet: 5, inches: 10 }, expect: { idealKg: 73, idealLb: 160.9 } },
+      { values: { sex: 2, feet: 5, inches: 4 }, expect: { idealKg: 54.7 } },
+    ],
+  },
+  {
+    slug: "pace-calculator",
+    cluster: "health",
+    keyword: "pace calculator",
+    volume: 135000,
+    secondary: ["running pace calculator", "min per km calculator"],
+    params: {
+      inputs: [
+        { key: "distance", label: "Distance", unit: "km", default: 10, min: 0.1, step: 0.1 },
+        { key: "hours", label: "Hours", default: 0, min: 0, step: 1 },
+        { key: "minutes", label: "Minutes", default: 50, min: 0, max: 59, step: 1 },
+        { key: "seconds", label: "Seconds", default: 0, min: 0, max: 59, step: 1 },
+      ],
+      outputs: [
+        { key: "paceKm", label: "Pace per km", format: "minutes", expr: "(hours * 60 + minutes + seconds / 60) / distance" },
+        { key: "paceMile", label: "Pace per mile", format: "minutes", expr: "paceKm * 1.609344" },
+        { key: "speed", label: "Speed", unit: "km/h", expr: "distance / ((hours * 60 + minutes + seconds / 60) / 60)", decimals: 2 },
+      ],
+      summary: "{distance} km in {hours} h {minutes} min {seconds} s is {paceKm} per km, or {paceMile} per mile",
+      formula: "Pace = total time in minutes ÷ distance; per mile = pace per km × 1.609344",
+    },
+    formula: {
+      subject: "your running pace per kilometer and per mile",
+      examples: [
+        { title: "A 5 km parkrun in 27 min 30 s", values: { distance: 5, hours: 0, minutes: 27, seconds: 30 } },
+        { title: "A half marathon (21.0975 km) in 1 h 55 min", values: { distance: 21.0975, hours: 1, minutes: 55, seconds: 0 } },
+        { title: "A marathon (42.195 km) in 4 h", values: { distance: 42.195, hours: 4, minutes: 0, seconds: 0 } },
+      ],
+    },
+    editorial: {
+      intro: "Turn a race time into a pace you can train at. Enter the distance in kilometers and your finish time to get your pace per kilometer and per mile, plus your average speed, for anything from a 5K to a marathon.",
+      faq: [
+        { q: "How do I find the pace I need for a goal time?", a: "Enter the race distance and your goal time. The pace shown is what you need to hold on average; most runners aim to run the second half a little faster than the first." },
+        { q: "What are the official race distances?", a: "A marathon is 42.195 km and a half marathon 21.0975 km. A 5K and a 10K are 5 and 10 km." },
+        { q: "How do I convert pace per km to per mile?", a: "Multiply by 1.609344, because a mile is that many kilometers. A 5:00 per km pace is about 8:03 per mile." },
+      ],
+    },
+    checks: [{ values: { distance: 10, hours: 0, minutes: 50, seconds: 0 }, expect: { paceKm: 5, paceMile: 8.05, speed: 12 } }],
+  },
 ];
