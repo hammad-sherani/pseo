@@ -95,7 +95,7 @@ export const HEALTH_FORMULAS: FormulaTool[] = [
     cluster: "health",
     keyword: "calorie calculator",
     volume: 1200000,
-    secondary: ["tdee calculator", "bmr calculator", "maintenance calorie calculator"],
+    secondary: ["tdee calculator", "maintenance calorie calculator"],
     params: {
       inputs: [
         // The option values are the Mifflin-St Jeor sex constants.

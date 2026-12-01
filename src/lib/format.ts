@@ -19,7 +19,7 @@ export function formatNumber(value: number, format: NumberFormat = "number", uni
   }
 }
 
-export const ACRONYMS = new Set(["rv", "sba", "sms", "mpg", "apr", "seo", "usd", "bmi", "pdf"]);
+export const ACRONYMS = new Set(["rv", "sba", "sms", "mpg", "apr", "seo", "usd", "bmi", "pdf", "bmr", "tdee", "cagr", "roi"]);
 
 /**
  * A phrase in running text: lower case, but acronyms stay upright ("bmi calculator" → "BMI calculator")

@@ -39,7 +39,7 @@ export const MATH_FORMULAS: FormulaTool[] = [
     cluster: "math",
     keyword: "percentage change calculator",
     volume: 200000,
-    secondary: ["percent increase calculator", "percent decrease calculator"],
+    secondary: ["percent change calculator", "percentage difference calculator"],
     params: {
       inputs: [
         { key: "old", label: "Original value", default: 80 },
@@ -220,7 +220,7 @@ export const MATH_FORMULAS: FormulaTool[] = [
     cluster: "math",
     keyword: "area of a circle calculator",
     volume: 90000,
-    secondary: ["circle calculator", "circumference calculator"],
+    secondary: ["circle calculator", "area of a circle formula"],
     params: {
       inputs: [{ key: "radius", label: "Radius", default: 5, min: 0, step: 0.5 }],
       outputs: [
@@ -254,7 +254,7 @@ export const MATH_FORMULAS: FormulaTool[] = [
     cluster: "math",
     keyword: "pythagorean theorem calculator",
     volume: 165000,
-    secondary: ["hypotenuse calculator", "right triangle calculator"],
+    secondary: ["right triangle calculator", "a2 + b2 = c2 calculator"],
     params: {
       inputs: [
         { key: "a", label: "Side a", default: 3, min: 0, step: 1 },

@@ -20,6 +20,8 @@ export interface PageSpec {
   volume: number;
   params: Record<string, unknown>;
   primaryOutput?: string;
+  /** Heading to use instead of the title-cased keyword, e.g. "$75,000 a Year Is How Much an Hour?". */
+  h1?: string;
   /** Formula-engine pages only: copy inputs that are not part of the shipped params. */
   formula?: {
     /** Noun phrase for the intro, e.g. "your body mass index (BMI)". */
@@ -39,8 +41,11 @@ export interface PageSpec {
   };
 }
 
+// Short joining words stay lower case in headings ("BMI Calculator in Pounds and Feet").
+const MINOR = new Set(["a", "an", "the", "of", "on", "in", "to", "for", "and", "or", "per", "vs", "with", "at", "by"]);
 const titleCase = (s: string) =>
-  s.replace(/\b\w+/g, (w) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)));
+  s.replace(/\b\w+/g, (w, at: number) =>
+    ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : at > 0 && MINOR.has(w.toLowerCase()) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1));
 const usd = (x: number) => formatNumber(x, "currency");
 const termLabel = (m: number) => (m % 12 === 0 ? `${m / 12}-year` : `${m}-month`);
 
@@ -172,7 +177,8 @@ const BUILDERS: Record<string, (s: PageSpec) => Content> = { loan: loanContent, 
  * carries engine-computed figures; worked examples always stay engine-made.
  */
 export function buildContent(spec: PageSpec): Content {
-  const base = BUILDERS[spec.engine](spec);
+  const built = BUILDERS[spec.engine](spec);
+  const base = spec.h1 ? { ...built, h1: spec.h1 } : built;
   const ed = spec.editorial;
   if (!ed) return base;
   return {
