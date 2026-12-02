@@ -7,6 +7,8 @@ import type { FormulaTool } from "./index";
 import { FINANCE_FORMULAS } from "./finance";
 import { HEALTH_FORMULAS } from "./health";
 import { MATH_FORMULAS } from "./math";
+import { MONEY_FORMULAS } from "./money";
+import { FITNESS_FORMULAS, PROJECT_FORMULAS } from "./projects";
 
 interface Variant extends Omit<FormulaTool, "params" | "cluster" | "formula" | "editorial"> {
   /** Slug of the tool this page is built on. */
@@ -20,7 +22,7 @@ interface Variant extends Omit<FormulaTool, "params" | "cluster" | "formula" | "
   faq: { q: string; a: string }[];
 }
 
-const BASES = [...MATH_FORMULAS, ...HEALTH_FORMULAS, ...FINANCE_FORMULAS];
+const BASES = [...MATH_FORMULAS, ...PROJECT_FORMULAS, ...HEALTH_FORMULAS, ...FITNESS_FORMULAS, ...FINANCE_FORMULAS, ...MONEY_FORMULAS];
 
 function build(v: Variant): FormulaTool {
   const base = BASES.find((b) => b.slug === v.of);
@@ -80,7 +82,9 @@ const tipAt = (pct: number, bill: number, people: number, volume: number, faq: V
   checks: [{ values: { bill, tipPercent: pct, people }, expect }],
 });
 
-const stateTax = (state: string, rate: number, price: number, volume: number, local: string, extra: Variant["faq"][number], expect: Record<string, number>): Variant => {
+// State pages share a formula, so every one needs its own intro, examples and FAQs:
+// a shared template made them near-duplicates of each other (similarity over 0.5).
+const stateTax = (state: string, rate: number, price: number, volume: number, page: Pick<Variant, "intro" | "faq"> & { examples: [string, number, number][] }, expect: Record<string, number>): Variant => {
   const slugState = state.toLowerCase().replace(/ /g, "-");
   return {
     of: "sales-tax-calculator",
@@ -90,22 +94,9 @@ const stateTax = (state: string, rate: number, price: number, volume: number, lo
     secondary: [`${state.toLowerCase()} sales tax rate`, `sales tax in ${state.toLowerCase()}`],
     set: { price, rate },
     subject: `${state} sales tax on a purchase`,
-    examples: [
-      { title: `$${price} at the ${rate}% state rate`, values: { price, rate } },
-      { title: "$1,200 laptop at the state rate", values: { price: 1200, rate } },
-      { title: "$35 purchase at the state rate", values: { price: 35, rate } },
-    ],
-    intro: `${state} charges a statewide sales tax of ${rate}%, and ${local} This ${state.toLowerCase()} sales tax calculator starts at the state rate: enter the price, swap in your combined local rate if you know it, and see the tax and the total you will pay.`,
-    howTo: [
-      "Enter the price before tax.",
-      `Keep the ${rate}% state rate, or replace it with the combined rate printed on a local receipt.`,
-      "Read the total price, with the tax amount beside it.",
-    ],
-    faq: [
-      { q: `What is the sales tax rate in ${state}?`, a: `The statewide rate is ${rate}%. ${local}` },
-      extra,
-      { q: "How do I find the exact rate for my address?", a: `Use the rate lookup on the ${state} tax agency's website, or check a recent receipt from a shop near you: it shows the combined rate actually charged.` },
-    ],
+    examples: page.examples.map(([title, p, r]) => ({ title, values: { price: p, rate: r } })),
+    intro: page.intro,
+    faq: page.faq,
     checks: [{ values: { price, rate }, expect }],
   };
 };
@@ -265,21 +256,41 @@ const VARIANTS: Variant[] = [
     { q: "What is the quick way to work out a 20% tip?", a: "Move the decimal point one place left to get 10%, then double it. On an $85 bill, 10% is $8.50, so a 20% tip is $17." },
     { q: "How do we split a 20% tip between friends?", a: "Enter the number of people and the calculator divides the total with tip evenly. If someone ordered much more, it is fairer to tip on each person's share." },
   ], { tip: 17, total: 102, perPerson: 51 }),
-  stateTax("California", 7.25, 100, 90000, "cities and counties add district taxes on top, so the combined rate is higher in many areas.", {
-    q: "Why is my California receipt above 7.25%?",
-    a: "Many cities and counties add voter-approved district taxes to the 7.25% statewide rate. Combined rates above 10% are found in some cities.",
+  stateTax("California", 7.25, 100, 90000, {
+    intro: "California has the highest statewide base sales tax in the country at 7.25%, and voter-approved district taxes push the rate higher in many cities and counties. Enter a price and the rate for your area to see the tax and the total at the register.",
+    examples: [["$100 at the 7.25% base rate", 100, 7.25], ["$899 phone at a 9.5% combined rate", 899, 9.5], ["$45 restaurant bill at 8.75%", 45, 8.75]],
+    faq: [
+      { q: "What is the sales tax rate in California?", a: "The statewide base rate is 7.25%, the highest of any state. Local district taxes are added on top in many places." },
+      { q: "Why is my California receipt above 7.25%?", a: "Many cities and counties add voter-approved district taxes to the 7.25% statewide rate. Combined rates above 10% are found in some cities." },
+      { q: "Is food taxed in California?", a: "Groceries bought to prepare at home are generally exempt. Hot prepared food and restaurant meals are taxed." },
+    ],
   }, { tax: 7.25, total: 107.25 }),
-  stateTax("Texas", 6.25, 100, 74000, "cities, counties and special districts can add up to 2% more.", {
-    q: "What is the highest sales tax rate in Texas?",
-    a: "Local taxes in Texas are capped at 2%, so the most you can pay anywhere in the state is 8.25%: the 6.25% state rate plus 2% local.",
+  stateTax("Texas", 6.25, 100, 74000, {
+    intro: "Texas sales tax starts at 6.25% statewide. Cities, counties, transit authorities and special districts can add up to 2% more, so no purchase in Texas is taxed above 8.25%, and most large cities charge exactly that cap.",
+    examples: [["$250 at the 8.25% maximum", 250, 8.25], ["$1,500 appliance at 8.25%", 1500, 8.25], ["$60 at the 6.25% state rate", 60, 6.25]],
+    faq: [
+      { q: "What is the highest sales tax rate in Texas?", a: "Local taxes in Texas are capped at 2%, so the most you can pay anywhere in the state is 8.25%: the 6.25% state rate plus 2% local." },
+      { q: "Does Texas have a sales tax holiday?", a: "Yes. Every August a back-to-school holiday exempts most clothing, footwear and school supplies under $100 per item, and other holidays cover qualifying energy-efficient and emergency-preparation items." },
+      { q: "Are groceries taxed in Texas?", a: "Most unprepared food is exempt. Prepared food, soft drinks and candy are taxed." },
+    ],
   }, { tax: 6.25, total: 106.25 }),
-  stateTax("New York", 4, 250, 60000, "counties and cities add their own sales tax on top.", {
-    q: "What is the sales tax in New York City?",
-    a: "New York City's combined rate is 8.875%: the 4% state rate, 4.5% city tax and a 0.375% transportation district surcharge. Enter 8.875 as the rate to price a purchase there.",
+  stateTax("New York", 4, 250, 60000, {
+    intro: "New York's state sales tax is only 4%, but counties and cities add their own, so combined rates across the state are mostly between 7% and 8.875%. Enter a price and your local rate to see the tax and the total.",
+    examples: [["$250 at the 4% state rate", 250, 4], ["$250 in New York City at 8.875%", 250, 8.875], ["$80 at an 8% county rate", 80, 8]],
+    faq: [
+      { q: "What is the sales tax in New York City?", a: "New York City's combined rate is 8.875%: the 4% state rate, 4.5% city tax and a 0.375% transportation district surcharge. Enter 8.875 as the rate to price a purchase there." },
+      { q: "Is clothing taxed in New York?", a: "Clothing and footwear under $110 per item are exempt from the 4% state tax. Some counties still charge their local tax on them, while New York City does not." },
+      { q: "What do most New York counties charge?", a: "Many counties add 4% to the state rate, for a combined 8%, though a few charge less." },
+    ],
   }, { tax: 10, total: 260 }),
-  stateTax("Florida", 6, 80, 40000, "most counties add a local surtax on top.", {
-    q: "Does Florida charge sales tax on groceries?",
-    a: "Most unprepared food sold at a grocery store is exempt in Florida, as are prescription medicines. Prepared meals, alcohol and soft drinks are taxed.",
+  stateTax("Florida", 6, 80, 40000, {
+    intro: "Florida's sales tax is 6% statewide, and most counties add a discretionary surtax, so what you pay depends on where you shop. Florida has no state income tax, which makes sales tax one of its main sources of revenue.",
+    examples: [["$80 at the 6% state rate", 80, 6], ["$2,000 furniture at 7%", 2000, 7], ["$35 at 7.5%", 35, 7.5]],
+    faq: [
+      { q: "Does Florida charge sales tax on groceries?", a: "Most unprepared food sold at a grocery store is exempt in Florida, as are prescription medicines. Prepared meals, alcohol and soft drinks are taxed." },
+      { q: "Does the county surtax apply to big purchases?", a: "Only partly. Florida's discretionary surtax applies to the first $5,000 of the price of a single item; the 6% state tax applies to the full price." },
+      { q: "Are hotel stays taxed in Florida?", a: "Yes. Short-term rentals and hotel rooms pay sales tax, and most counties add a separate tourist development tax." },
+    ],
   }, { tax: 4.8, total: 84.8 }),
   {
     of: "area-of-a-circle-calculator",
@@ -803,4 +814,145 @@ const VARIANTS: Variant[] = [
   },
 ];
 
-export const VARIANT_FORMULAS: FormulaTool[] = VARIANTS.map(build);
+const hourlyPage = (hourly: number, volume: number, page: Pick<Variant, "intro" | "faq"> & { examples: [string, number, number][] }, expect: Record<string, number>): Variant => ({
+  of: "hourly-to-salary-calculator",
+  slug: `${hourly}-dollars-an-hour-is-how-much-a-year`,
+  keyword: `${hourly} dollars an hour is how much a year`,
+  h1: `$${hourly} an Hour Is How Much a Year?`,
+  volume,
+  secondary: [`$${hourly} an hour annual salary`, `${hourly} an hour yearly`],
+  set: { hourly, hours: 40, weeks: 52 },
+  subject: `what $${hourly} an hour adds up to in a year`,
+  examples: page.examples.map(([title, hours, weeks]) => ({ title, values: { hourly, hours, weeks } })),
+  intro: page.intro,
+  faq: page.faq,
+  checks: [{ values: { hourly, hours: 40, weeks: 52 }, expect }],
+});
+
+const MORE_VARIANTS: Variant[] = [
+  hourlyPage(20, 74000, {
+    intro: "$20 an hour comes to $41,600 a year for a full-time job of 40 hours a week and 52 paid weeks. Many $20-an-hour jobs are part-time or have variable shifts, so enter the hours you actually work to see your yearly, monthly and biweekly pay before tax.",
+    examples: [["$20 an hour, part-time 25 hours", 25, 52], ["$20 an hour, 32 hours a week", 32, 52], ["$20 an hour with 3 unpaid weeks off", 40, 49]],
+    faq: [
+      { q: "Is $20 an hour a good wage?", a: "It is well above the federal minimum wage of $7.25, though many states and cities set higher minimums. Whether it is enough depends mainly on local housing costs." },
+      { q: "What is $20 an hour per month?", a: "About $3,466.67 a month before tax at 40 hours a week. Monthly pay is the yearly total divided by 12, because some months contain more working days than others." },
+      { q: "How much rent can I afford on $20 an hour?", a: "Using the common 30% guideline, a full-time $41,600 income supports rent of about $1,040 a month." },
+    ],
+  }, { annual: 41600, monthly: 3466.67, biweekly: 1600, weekly: 800 }),
+  hourlyPage(25, 60000, {
+    intro: "At $25 an hour you earn $1,000 for a 40-hour week, which is $52,000 over a year of 52 paid weeks. Change the hours or weeks to match your schedule, including unpaid time off, and see your annual, monthly, biweekly and weekly pay before tax.",
+    examples: [["$25 an hour at 37.5 hours a week", 37.5, 52], ["$25 an hour with 6 hours of weekly overtime counted at the normal rate", 46, 52], ["$25 an hour as a contractor working 46 weeks", 40, 46]],
+    faq: [
+      { q: "What is $25 an hour biweekly?", a: "$2,000 per paycheck before tax at 40 hours a week, with 26 biweekly paychecks in a year." },
+      { q: "Is $52,000 a year the same as $25 an hour?", a: "Yes, for a standard 2,080-hour full-time year. Hourly workers are also paid overtime for extra hours, which salaried staff often are not." },
+      { q: "How do contractors compare with employees at $25 an hour?", a: "Contractors usually pay both halves of Social Security and Medicare tax and fund their own benefits and time off, so they often need a noticeably higher rate to match an employee's $25." },
+    ],
+  }, { annual: 52000, monthly: 4333.33, biweekly: 2000, weekly: 1000 }),
+  hourlyPage(30, 49000, {
+    intro: "$30 an hour is $62,400 a year before tax if you work 40 hours a week for 52 paid weeks. That is $1,200 a week and $2,400 every two weeks. Adjust the hours and weeks to see what your own schedule pays.",
+    examples: [["$30 an hour, 35-hour week", 35, 52], ["$30 an hour, 4 ten-hour days", 40, 52], ["$30 an hour, 48 working weeks", 40, 48]],
+    faq: [
+      { q: "What is $30 an hour per month?", a: "$5,200 a month before tax at 40 hours a week, or about $4,550 at 35 hours a week." },
+      { q: "Is $62,400 a year a good salary?", a: "It is around the median pay of full-time US workers. In lower-cost areas it goes a long way; in expensive cities it is tighter for a family." },
+      { q: "How much house can I afford on $30 an hour?", a: "Under the 28% rule, $62,400 a year supports a mortgage payment of up to about $1,456 a month for principal and interest, as long as other debts are low." },
+    ],
+  }, { annual: 62400, monthly: 5200, biweekly: 2400, weekly: 1200 }),
+  percentOff(25, 80, 74000, [
+    { q: "How do I work out 25% off in my head?", a: "Twenty-five percent is a quarter, so divide the price by four and take that off. A quarter of $80 is $20, so you pay $60." },
+    { q: "Is 25% off the same as paying 75%?", a: "Yes. Multiplying the price by 0.75 gives the sale price in one step: $80 × 0.75 = $60." },
+    { q: "Is 25% off better than $20 off?", a: "It depends on the price. Twenty-five percent beats $20 off on anything over $80 and loses below it; at exactly $80 they are the same." },
+  ], [36, 59.99, 240]),
+  percentOff(40, 75, 49000, [
+    { q: "How do I calculate 40% off quickly?", a: "Find 10% by moving the decimal point one place left, then multiply by four. On $75, 10% is $7.50, so 40% is $30 and you pay $45." },
+    { q: "Is 40% off and then 10% off the same as 50% off?", a: "No. The 10% comes off the already reduced price, so the two together equal 46% off, not 50%." },
+    { q: "What do I pay at 40% off?", a: "Sixty percent of the original price. Multiplying by 0.6 gets you there directly." },
+  ], [30, 89.5, 450]),
+  percentOff(70, 120, 33000, [
+    { q: "How do I work out 70% off?", a: "You pay 30% of the price, so multiply by 0.3. On $120, 30% is $36, which means you save $84." },
+    { q: "Are 70% off sales real bargains?", a: "Sometimes. Deep clearance discounts are common at the end of a season, but check the original price against what the item normally sold for, since some reference prices are inflated." },
+    { q: "Is 70% off the same as 50% plus 20% off?", a: "No. Taking 20% off an item already at half price leaves you paying 40%, which is 60% off in total, not 70%." },
+  ], [15, 64, 300]),
+  stateTax("Illinois", 6.25, 60, 33000, {
+    intro: "Illinois charges 6.25% state sales tax on general merchandise, and counties, cities and transit districts add their own taxes. Combined rates vary widely, from close to the state rate in parts of downstate Illinois to 10.25% in Chicago.",
+    examples: [["$60 at the 6.25% state rate", 60, 6.25], ["$60 in Chicago at 10.25%", 60, 10.25], ["$1,100 TV at 8.25%", 1100, 8.25]],
+    faq: [
+      { q: "Why is Chicago's sales tax so high?", a: "Chicago stacks the 6.25% state rate with Cook County, city and regional transit taxes, for a combined rate of 10.25% on most purchases, among the highest of any large US city." },
+      { q: "Do I owe Illinois tax on online purchases?", a: "Most large online sellers now collect Illinois tax at checkout. If a seller did not, Illinois residents owe use tax on the purchase and can report it on their state income tax return." },
+      { q: "Do Illinois shelf prices include sales tax?", a: "No. As in the rest of the US, prices on the shelf exclude sales tax; it is added at the register." },
+    ],
+  }, { tax: 3.75, total: 63.75 }),
+  stateTax("Pennsylvania", 6, 120, 27000, {
+    intro: "Pennsylvania's 6% sales tax applies almost everywhere in the state. Only Allegheny County, home to Pittsburgh, adds 1%, and Philadelphia adds 2%, so you pay 6%, 7% or 8% depending on where you shop.",
+    examples: [["$120 at the 6% state rate", 120, 6], ["$120 in Pittsburgh (Allegheny County) at 7%", 120, 7], ["$120 in Philadelphia at 8%", 120, 8]],
+    faq: [
+      { q: "Is clothing taxed in Pennsylvania?", a: "Most everyday clothing and footwear is exempt from Pennsylvania sales tax. Some items, such as formal wear and accessories, are taxed." },
+      { q: "Are groceries taxed in Pennsylvania?", a: "Most food bought to eat at home is exempt. Prepared food, soft drinks and restaurant meals are taxed." },
+      { q: "Are services taxed in Pennsylvania?", a: "Some are, such as lawn care and building cleaning and maintenance, while many others, like haircuts and most professional services, are not." },
+    ],
+  }, { tax: 7.2, total: 127.2 }),
+  stateTax("Ohio", 5.75, 200, 22000, {
+    intro: "Ohio's state sales tax is 5.75%, and every county adds its own rate on top, so combined rates around the state commonly run from about 6.5% to 8%. Enter a price and your county's rate to see the tax.",
+    examples: [["$200 at the 5.75% state rate", 200, 5.75], ["$200 in Cleveland (Cuyahoga County) at 8%", 200, 8], ["$35,000 car at 7.25%", 35000, 7.25]],
+    faq: [
+      { q: "Are groceries taxed in Ohio?", a: "Food sold for eating at home is generally exempt in Ohio. Prepared food, soft drinks and alcohol are taxed." },
+      { q: "Do I pay Ohio sales tax on a car?", a: "Yes. Vehicle sales tax is based on the rate in the county where you live and is collected when the title is issued." },
+      { q: "Does Ohio have a sales tax holiday?", a: "Yes, Ohio holds a sales tax holiday each summer, usually in early August, when qualifying items are exempt. Check the Ohio Department of Taxation for the current dates and limits." },
+    ],
+  }, { tax: 11.5, total: 211.5 }),
+  stateTax("Washington", 6.5, 500, 27000, {
+    intro: "Washington's state sales tax is 6.5%, and once city, county and transit taxes are added, most shoppers pay well over 8%. Because the state has no income tax on wages, sales tax carries much of the load.",
+    examples: [["$500 at the 6.5% state rate", 500, 6.5], ["$500 at a 10% combined rate", 500, 10], ["$1,800 laptop at 9%", 1800, 9]],
+    faq: [
+      { q: "Why is sales tax so high in Washington?", a: "Washington has no state income tax on wages, so it relies heavily on sales tax. Combined rates in the Seattle area are above 10%." },
+      { q: "Are groceries taxed in Washington?", a: "Most groceries are exempt. Prepared food, soft drinks and restaurant meals are taxed." },
+      { q: "Is there extra tax on cars in Washington?", a: "Yes. Vehicle purchases pay the normal sales tax for your location plus a small additional motor vehicle sales tax." },
+    ],
+  }, { tax: 32.5, total: 532.5 }),
+  stateTax("New Jersey", 6.625, 80, 22000, {
+    intro: "New Jersey's sales tax is 6.625%, and unlike most states, towns and counties generally do not add their own, so the rate is the same almost everywhere. Participating shops in Urban Enterprise Zones charge half the rate.",
+    examples: [["$80 at 6.625%", 80, 6.625], ["$1,250 sofa at 6.625%", 1250, 6.625], ["$80 in an Urban Enterprise Zone at 3.3125%", 80, 3.3125]],
+    faq: [
+      { q: "Is clothing taxed in New Jersey?", a: "Most clothing and footwear is exempt in New Jersey, so you usually pay no sales tax on everyday clothes. Accessories and some sports gear are taxed." },
+      { q: "Are groceries taxed in New Jersey?", a: "Most food bought to prepare at home is exempt. Prepared meals, soft drinks and candy are taxed." },
+      { q: "Are services taxed in New Jersey?", a: "Some are, such as landscaping, cleaning and tattooing, while most professional services are not." },
+    ],
+  }, { tax: 5.3, total: 85.3 }),
+  stateTax("Georgia", 4, 150, 22000, {
+    intro: "Georgia's state sales tax is just 4%, but almost every county adds local taxes for schools, roads and other projects, so most shoppers pay a combined rate of 7% or more.",
+    examples: [["$150 at the 4% state rate", 150, 4], ["$150 at a 7% combined rate", 150, 7], ["$650 at 8%", 650, 8]],
+    faq: [
+      { q: "Are groceries taxed in Georgia?", a: "Groceries are exempt from Georgia's 4% state tax, but local sales taxes can still apply to them." },
+      { q: "What are Georgia's local sales taxes for?", a: "Counties levy several local-option taxes, including SPLOST for capital projects and ESPLOST for school buildings, each approved by local voters." },
+      { q: "Do I pay sales tax on a car in Georgia?", a: "No. Georgia charges a one-time title ad valorem tax (TAVT) on vehicles instead of sales tax." },
+    ],
+  }, { tax: 6, total: 156 }),
+  {
+    of: "target-heart-rate-calculator",
+    slug: "fat-burning-heart-rate-calculator",
+    keyword: "fat burning heart rate calculator",
+    volume: 22000,
+    secondary: ["fat burning zone calculator", "zone 2 heart rate calculator"],
+    primaryOutput: "fatLow",
+    set: { age: 40, resting: 70 },
+    subject: "your fat-burning heart rate zone",
+    examples: [
+      { title: "Age 30, resting 62 bpm", values: { age: 30, resting: 62 } },
+      { title: "Age 45, resting 75 bpm", values: { age: 45, resting: 75 } },
+      { title: "Age 58, resting 68 bpm", values: { age: 58, resting: 68 } },
+    ],
+    intro: "The so-called fat-burning zone is steady, comfortable exercise at about 60–70% of your heart rate reserve, where a larger share of the energy you burn comes from fat. Enter your age and resting heart rate to find your range in beats per minute, worked out with the Karvonen method.",
+    howTo: [
+      "Enter your age.",
+      "Enter your resting heart rate, measured for a full minute before you get out of bed.",
+      "Read the fat-burning range, then keep your workouts inside it with a watch or chest strap.",
+    ],
+    faq: [
+      { q: "Does the fat-burning zone burn the most fat?", a: "It burns the highest share of calories from fat, but harder exercise burns more calories in total. For losing fat, total calories burned and diet matter more than the zone you train in." },
+      { q: "Is this the same as zone 2 training?", a: "Roughly. Zone 2 in five-zone systems is an easy, conversational effort that overlaps with the 60–70% range used here." },
+      { q: "How long should I stay in this zone?", a: "Thirty to sixty minutes of steady exercise at this effort is typical. It is easy enough to do most days and builds an aerobic base." },
+    ],
+    checks: [{ values: { age: 40, resting: 70 }, expect: { max: 180, fatLow: 136, fatHigh: 147, low: 125, high: 164 } }],
+  },
+];
+
+export const VARIANT_FORMULAS: FormulaTool[] = [...VARIANTS, ...MORE_VARIANTS].map(build);

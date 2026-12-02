@@ -73,7 +73,7 @@ describe("rule mapping", () => {
     expect(signatureOf(m.engine, m.params)).toBe(signature);
   });
 
-  it.each(["mpg calculator", "best pizza near me", "kg to miles", "kg to kg"])("leaves %s unmapped", (k) => {
+  it.each(["lottery number generator", "best pizza near me", "kg to miles", "kg to kg"])("leaves %s unmapped", (k) => {
     expect(ruleMap(k)).toBeNull();
   });
 });
@@ -84,21 +84,21 @@ describe("clustering", () => {
     const r = await mapKeywords(state, PAGE_SPECS);
     const bySlug = Object.fromEntries(state.specs.map((s) => [s.slug, s]));
 
-    // car/auto loan, kg to lbs and word count checker are served by seed pages.
+    // car/auto loan, kg to lbs, mpg and word count checker are served by seed pages.
     expect(state.covered.map((c) => c.keyword).sort()).toEqual(
-      ["auto loan calculator", "car loan calculator", "car payment calculator", "kg to lbs", "kilograms to pounds", "word count checker"],
+      ["auto loan calculator", "car loan calculator", "car payment calculator", "kg to lbs", "kilograms to pounds", "mpg calculator", "word count checker"],
     );
     // "how many ounces in a pound" and "pounds to ounces" are one page led by the bigger keyword.
     expect(bySlug["how-many-ounces-in-a-pound"].secondary).toEqual(["pounds to ounces"]);
     expect(bySlug["how-many-ounces-in-a-pound"].volume).toBe(246000 + 90500);
     expect(bySlug["rv-loan-calculator"].status).toBe("approved");
     // Without an LLM, unmatched keywords stay pending rather than being written off.
-    expect(r.pending).toBe(3);
+    expect(r.pending).toBe(2);
     expect(state.unmapped).toEqual([]);
   });
 
   it("sends leftovers to the LLM and holds its mappings for review", async () => {
-    const state = stateWith("keyword,volume\npinterest description character counter,700\nmpg calculator,1000\n");
+    const state = stateWith("keyword,volume\npinterest description character counter,700\nlottery number generator,1000\n");
     const llm = fakeLlm(() => fakeCopy("x"), {
       "pinterest description character counter": {
         keyword: "pinterest description character counter", engine: "text", reason: "Character limit tool.",
@@ -108,7 +108,7 @@ describe("clustering", () => {
     const r = await mapKeywords(state, PAGE_SPECS, llm);
     expect(r).toMatchObject({ created: 1, unmapped: 1, llm: 2 });
     expect(state.specs[0]).toMatchObject({ status: "needs_review", mappedBy: "llm", primaryOutput: "limitStatus" });
-    expect(state.unmapped[0]).toMatchObject({ keyword: "mpg calculator", reason: "No engine computes this." });
+    expect(state.unmapped[0]).toMatchObject({ keyword: "lottery number generator", reason: "No engine computes this." });
 
     // A re-run doesn't call the LLM again for handled keywords.
     const again = await mapKeywords(state, PAGE_SPECS, llm);
